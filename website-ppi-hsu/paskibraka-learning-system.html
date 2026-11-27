@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+
+<title>PASKIBRAKA LEARNING SYSTEM | PPI HSU</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #101d35;
+    --navy-dark: #091426;
+    --navy-light: #1b2d4b;
+    --gold: #c6a15b;
+    --gold-light: #e5cb91;
+    --white: #ffffff;
+    --light: #f4f6f9;
+    --gray: #697386;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    color: var(--navy);
+    background: var(--white);
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    padding: 14px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--navy-dark);
+    border-bottom: 1px solid rgba(198,161,91,.3);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--white);
+}
+
+.brand img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.brand strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.brand span {
+    display: block;
+    margin-top: 4px;
+    color: var(--gold-light);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #dce2eb;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: var(--gold-light);
+}
+
+.nav-links .nav-access {
+    padding: 12px 18px;
+    color: var(--navy-dark);
+    background: var(--gold);
+    font-weight: 800;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 75px 7%;
+    background:
+        radial-gradient(circle at 80% 30%, rgba(198,161,91,.18), transparent 30%),
+        linear-gradient(120deg, var(--navy-dark), var(--navy-light));
+}
+
+.hero::after {
+    content: "PLS";
+    position: absolute;
+    right: 5%;
+    bottom: -80px;
+    color: rgba(255,255,255,.035);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(180px, 30vw, 400px);
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+}
+
+.hero-label {
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    margin: 22px 0;
+    color: var(--white);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(40px, 7vw, 67px);
+    line-height: 1.12;
+    font-weight: 600;
+}
+
+.hero h1 span {
+    color: var(--gold-light);
+}
+
+.hero-description {
+    max-width: 600px;
+    color: #c3ccda;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 32px;
+}
+
+.button-primary,
+.button-secondary {
+    display: inline-block;
+    padding: 15px 23px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: .25s;
+}
+
+.button-primary {
+    background: var(--gold);
+    color: var(--navy-dark);
+}
+
+.button-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+}
+
+.button-secondary {
+    border: 1px solid rgba(255,255,255,.45);
+    color: var(--white);
+}
+
+.button-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+}
+
+/* SECTION GLOBAL */
+
+.section {
+    padding: 85px 7%;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-heading small {
+    color: #a78340;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    margin: 13px 0;
+    color: var(--navy);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(29px, 4vw, 39px);
+}
+
+.section-heading p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--white);
+}
+
+.about-content {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-title {
+    color: #a78340;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.about-text h2 {
+    margin: 14px 0 18px;
+    font-family: "Playfair Display", serif;
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.about-text p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.about-visual {
+    min-height: 290px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(circle at center, rgba(198,161,91,.2), transparent 60%),
+        var(--navy);
+    border: 1px solid var(--gold);
+}
+
+.about-visual strong {
+    color: var(--gold-light);
+    font-family: "Playfair Display", serif;
+    font-size: 55px;
+}
+
+.about-visual span {
+    margin-top: 10px;
+    color: var(--white);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* FEATURES */
+
+.features {
+    background: var(--light);
+}
+
+.feature-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    padding: 30px 25px;
+    background: var(--white);
+    border: 1px solid #e6e8ec;
+    border-bottom: 3px solid var(--gold);
+    transition: .25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(16,29,53,.08);
+}
+
+.feature-number {
+    color: var(--gold);
+    font-family: "Playfair Display", serif;
+    font-size: 36px;
+}
+
+.feature-card h3 {
+    margin: 15px 0 10px;
+    color: var(--navy);
+    font-size: 17px;
+}
+
+.feature-card p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* ACCESS */
+
+.access {
+    padding: 85px 7%;
+    background: var(--navy);
+    text-align: center;
+}
+
+.access small {
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.access h2 {
+    margin: 15px 0;
+    color: var(--white);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(30px, 4vw, 42px);
+}
+
+.access p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #c3ccda;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.access-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 16px 30px;
+    background: var(--gold);
+    color: var(--navy-dark);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    transition: .25s;
+}
+
+.access-button:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+.footer {
+    padding: 35px 7%;
+    background: var(--navy-dark);
+    text-align: center;
+}
+
+.footer strong {
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.footer p {
+    margin-top: 10px;
+    color: #8995a7;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+
+    .navbar {
+        padding: 13px 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .nav-links a:not(.nav-access) {
+        display: none;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 65px 7%;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 65px 7%;
+    }
+}
+
+@media(max-width: 420px) {
+
+    .brand strong {
+        font-size: 9px;
+    }
+
+    .brand span {
+        font-size: 7px;
+    }
+
+    .brand img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <a href="index.html" class="brand">
+
+        <img src="images/LOGO.png" alt="Logo PPI HSU">
+
+        <div>
+            <strong>PASKIBRAKA LEARNING SYSTEM</strong>
+            <span>PPI KABUPATEN HULU SUNGAI UTARA</span>
+        </div>
+
+    </a>
+
+    <nav class="nav-links">
+
+        <a href="index.html">BERANDA PPI</a>
+
+        <a href="#tentang">TENTANG</a>
+
+        <a href="#program">PROGRAM</a>
+
+        <a href="akses-peserta.html" class="nav-access">
+            AKSES PESERTA
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            PPI KABUPATEN HULU SUNGAI UTARA
+        </span>
+
+        <h1>
+            PASKIBRAKA<br>
+            <span>LEARNING SYSTEM</span>
+        </h1>
+
+        <p class="hero-description">
+            Platform pembelajaran dan simulasi ujian digital
+            untuk meningkatkan wawasan kebangsaan,
+            kemampuan intelektual, serta kesiapan generasi
+            calon Paskibraka yang berkarakter dan berintegritas.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="akses-peserta.html" class="button-primary">
+                AKSES PESERTA →
+            </a>
+
+            <a href="#tentang" class="button-secondary">
+                PELAJARI LEBIH LANJUT
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TENTANG -->
+
+<section class="section about" id="tentang">
+
+    <div class="about-content">
+
+        <div class="about-text">
+
+            <span class="about-title">
+                TENTANG PLATFORM
+            </span>
+
+            <h2>
+                Membangun Generasi Paskibraka yang Cerdas dan Berkarakter.
+            </h2>
+
+            <p>
+                Paskibraka Learning System merupakan inovasi
+                pembelajaran digital yang dikembangkan untuk
+                mendukung proses peningkatan pengetahuan,
+                wawasan kebangsaan, serta kemampuan penalaran
+                peserta.
+                <br><br>
+                Melalui platform ini, peserta dapat belajar,
+                berlatih, dan mengukur kemampuan melalui
+                sistem latihan dan simulasi ujian.
+            </p>
+
+        </div>
+
+        <div class="about-visual">
+
+            <strong>PLS</strong>
+
+            <span>LEARNING • TRAINING • ASSESSMENT</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROGRAM -->
+
+<section class="section features" id="program">
+
+    <div class="section-heading">
+
+        <small>PROGRAM PEMBELAJARAN</small>
+
+        <h2>Ruang Belajar Digital</h2>
+
+        <p>
+            Tiga program utama yang disiapkan untuk mendukung
+            pembelajaran dan latihan peserta PLS.
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature-card">
+
+            <div class="feature-number">01</div>
+
+            <h3>Tes Wawasan Kebangsaan</h3>
+
+            <p>
+                Pembelajaran dan latihan mengenai Pancasila,
+                UUD 1945, sejarah nasional, serta wawasan
+                kebangsaan.
+            </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <div class="feature-number">02</div>
+
+            <h3>Tes Intelegensi Umum</h3>
+
+            <p>
+                Latihan kemampuan verbal, numerik,
+                logika, dan penalaran untuk mengembangkan
+                kemampuan berpikir peserta.
+            </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <div class="feature-number">03</div>
+
+            <h3>Simulasi Ujian CAT</h3>
+
+            <p>
+                Simulasi ujian berbasis komputer dengan
+                sistem pengerjaan soal dan batas waktu
+                seperti pelaksanaan tes.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- AKSES PESERTA -->
+
+<section class="access">
+
+    <small>AREA PESERTA</small>
+
+    <h2>Mulai Perjalanan Belajarmu</h2>
+
+    <p>
+        Masuk menggunakan akun peserta atau buat akun baru
+        untuk memperoleh akses ke seluruh program
+        pembelajaran Paskibraka Learning System.
+    </p>
+
+    <a href="akses-peserta.html" class="access-button">
+        LOGIN / BUAT AKUN →
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <strong>
+        PASKIBRAKA LEARNING SYSTEM
+    </strong>
+
+    <p>
+        PURNA PASKIBRAKA INDONESIA<br>
+        KABUPATEN HULU SUNGAI UTARA
+        <br><br>
+        © 2026 PPI HSU. Seluruh Hak Cipta Dilindungi.
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<title>Akses Peserta | PLS PPI HSU</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101d35;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    background: #fff;
+    color: #17243d;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.25);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.logo img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+h1 {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #697386;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.tabs {
+    display: flex;
+    background: #edf0f5;
+    padding: 5px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.tabs button {
+    flex: 1;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #526078;
+    background: transparent;
+}
+
+.tabs button.active {
+    background: #c99a35;
+    color: #fff;
+}
+
+.form {
+    display: none;
+}
+
+.form.active {
+    display: block;
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8deea;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #c99a35;
+}
+
+.submit {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    background: #c99a35;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 7px;
+}
+
+.submit:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.message {
+    display: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.message.show {
+    display: block;
+}
+
+.message.error {
+    background: #ffe8e8;
+    color: #a32121;
+}
+
+.message.success {
+    background: #e4f7e9;
+    color: #17652d;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #647086;
+    text-decoration: none;
+}
+
+.footer {
+    text-align: center;
+    font-size: 11px;
+    color: #8791a2;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        <img src="images/LOGO.png" alt="Logo PPI HSU">
+    </div>
+
+    <h1>PASKIBRAKA LEARNING SYSTEM</h1>
+    <p class="subtitle">PPI Kabupaten Hulu Sungai Utara</p>
+
+    <div class="tabs">
+        <button id="tabLogin" class="active" onclick="tampilkanForm('login')">
+            LOGIN
+        </button>
+
+        <button id="tabDaftar" onclick="tampilkanForm('daftar')">
+            BUAT AKUN
+        </button>
+    </div>
+
+    <div id="pesan" class="message"></div>
+
+    <!-- FORM LOGIN -->
+    <form id="formLogin" class="form active">
+
+        <div class="field">
+            <label>Nomor HP</label>
+            <input type="tel" id="loginHP" placeholder="Masukkan nomor HP" required>
+        </div>
+
+        <div class="field">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Masukkan password" required>
+        </div>
+
+        <button type="submit" class="submit" id="btnLogin">
+            MASUK KE DASHBOARD
+        </button>
+
+    </form>
+
+    <!-- FORM DAFTAR -->
+    <form id="formDaftar" class="form">
+
+        <div class="field">
+            <label>Nama Lengkap</label>
+            <input type="text" id="daftarNama" placeholder="Nama lengkap" required>
+        </div>
+
+        <div class="field">
+            <label>Nomor HP</label>
+            <input type="tel" id="daftarHP" placeholder="Nomor HP aktif" required>
+        </div>
+
+        <div class="field">
+            <label>Asal Sekolah</label>
+            <input type="text" id="daftarSekolah" placeholder="Nama sekolah" required>
+        </div>
+
+        <div class="field">
+            <label>Password</label>
+            <input type="password" id="daftarPassword" placeholder="Minimal 8 karakter" minlength="8" required>
+        </div>
+
+        <div class="field">
+            <label>Konfirmasi Password</label>
+            <input type="password" id="konfirmasiPassword" placeholder="Ulangi password" required>
+        </div>
+
+        <button type="submit" class="submit" id="btnDaftar">
+            BUAT AKUN PESERTA
+        </button>
+
+    </form>
+
+    <a href="paskibraka-learning-system.html" class="back">
+        ← Kembali ke halaman PLS
+    </a>
+
+    <div class="footer">
+        © PPI Kabupaten Hulu Sungai Utara
+    </div>
+
+</div>
+
+<script>
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbxhtiV4CyeBqeAYPfNJb8V7RVLEe1AX1ozQ8jEOHzWi9872LypITOopRUVp-x3k-PJnLg/exec";
+
+function tampilkanForm(form) {
+    document.getElementById("formLogin").classList.toggle("active", form === "login");
+    document.getElementById("formDaftar").classList.toggle("active", form === "daftar");
+
+    document.getElementById("tabLogin").classList.toggle("active", form === "login");
+    document.getElementById("tabDaftar").classList.toggle("active", form === "daftar");
+
+    tampilkanPesan("", "");
+}
+
+function tampilkanPesan(teks, jenis) {
+    const pesan = document.getElementById("pesan");
+
+    pesan.textContent = teks;
+    pesan.className = "message";
+
+    if (teks) {
+        pesan.classList.add("show", jenis);
+    }
+}
+
+async function kirimData(data) {
+    const response = await fetch(URL_APPS_SCRIPT, {
+        method: "POST",
+        body: new URLSearchParams(data)
+    });
+
+    return await response.json();
+}
+
+// PROSES LOGIN
+document.getElementById("formLogin").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const tombol = document.getElementById("btnLogin");
+    tombol.disabled = true;
+    tombol.textContent = "MEMERIKSA AKUN...";
+
+    tampilkanPesan("", "");
+
+    try {
+        const hasil = await kirimData({
+            action: "login",
+            hp: document.getElementById("loginHP").value.trim(),
+            password: document.getElementById("loginPassword").value
+        });
+
+        if (hasil.success && hasil.token && hasil.peserta) {
+
+            sessionStorage.setItem("plsPeserta", JSON.stringify(hasil.peserta));
+            sessionStorage.setItem("plsToken", hasil.token);
+
+            tampilkanPesan("Login berhasil. Mengarahkan ke dashboard...", "success");
+
+            setTimeout(function() {
+                window.location.href = "dashboard-peserta.html";
+            }, 700);
+
+        } else {
+            tampilkanPesan(hasil.message || "Nomor HP atau password tidak sesuai.", "error");
+        }
+
+    } catch (error) {
+        tampilkanPesan("Tidak dapat terhubung ke server. Periksa koneksi atau konfigurasi Apps Script.", "error");
+    }
+
+    tombol.disabled = false;
+    tombol.textContent = "MASUK KE DASHBOARD";
+});
+
+// PROSES PENDAFTARAN
+document.getElementById("formDaftar").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const password = document.getElementById("daftarPassword").value;
+    const konfirmasi = document.getElementById("konfirmasiPassword").value;
+
+    if (password.length < 8) {
+        tampilkanPesan("Password minimal 8 karakter.", "error");
+        return;
+    }
+
+    if (password !== konfirmasi) {
+        tampilkanPesan("Konfirmasi password tidak sama.", "error");
+        return;
+    }
+
+    const tombol = document.getElementById("btnDaftar");
+    tombol.disabled = true;
+    tombol.textContent = "MENDAFTARKAN AKUN...";
+
+    tampilkanPesan("", "");
+
+    try {
+        const hasil = await kirimData({
+            action: "daftar",
+            nama: document.getElementById("daftarNama").value.trim(),
+            hp: document.getElementById("daftarHP").value.trim(),
+            sekolah: document.getElementById("daftarSekolah").value.trim(),
+            password: password
+        });
+
+        if (hasil.success) {
+            tampilkanPesan(
+                hasil.message || "Pendaftaran berhasil. Silakan login.",
+                "success"
+            );
+
+            document.getElementById("formDaftar").reset();
+
+            setTimeout(function() {
+                tampilkanForm("login");
+            }, 1500);
+
+        } else {
+            tampilkanPesan(hasil.message || "Pendaftaran gagal.", "error");
+        }
+
+    } catch (error) {
+        tampilkanPesan("Tidak dapat terhubung ke server. Periksa koneksi atau konfigurasi Apps Script.", "error");
+    }
+
+    tombol.disabled = false;
+    tombol.textContent = "BUAT AKUN PESERTA";
+});
+</script>
+
+</body>
+</html>

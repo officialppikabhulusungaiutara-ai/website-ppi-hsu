@@ -1,0 +1,70 @@
+<!-- FORM BUAT AKUN PESERTA -->
+
+<form id="formDaftar">
+
+    <h2 class="form-title">Buat Akun Peserta</h2>
+
+    <p class="form-description">
+        Daftarkan dirimu untuk mengakses
+        Paskibraka Learning System PPI HSU.
+    </p>
+
+    <div class="form-group">
+        <label for="daftarNama">NAMA LENGKAP</label>
+        <input
+            type="text"
+            id="daftarNama"
+            placeholder="Masukkan nama lengkap"
+            required>
+    </div>
+
+    <div class="form-group">
+        <label for="daftarHP">NOMOR HP</label>
+        <input
+            type="tel"
+            id="daftarHP"
+            placeholder="Contoh: 08xxxxxxxxxx"
+            required>
+    </div>
+
+    <div class="form-group">
+        <label for="daftarSekolah">ASAL SEKOLAH</label>
+        <input
+            type="text"
+            id="daftarSekolah"
+            placeholder="Masukkan nama sekolah"
+            required>
+    </div>
+
+    <div class="form-group">
+        <label for="daftarPassword">PASSWORD</label>
+        <input
+            type="password"
+            id="daftarPassword"
+            placeholder="Minimal 8 karakter"
+            minlength="8"
+            required>
+    </div>
+
+    <div class="form-group">
+        <label for="konfirmasiPassword">
+            KONFIRMASI PASSWORD
+        </label>
+        <input
+            type="password"
+            id="konfirmasiPassword"
+            placeholder="Ulangi password"
+            minlength="8"
+            required>
+    </div>
+
+    <button
+        type="submit"
+        id="tombolDaftar"
+        class="submit-button">
+        DAFTAR AKUN →
+    </button>
+
+    <div id="pesanDaftar" class="message"></div>
+
+</form>

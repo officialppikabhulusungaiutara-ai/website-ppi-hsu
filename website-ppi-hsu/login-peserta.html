@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+
+<title>LOGIN PESERTA | PLS PPI HSU</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --navy: #101d35;
+    --navy-dark: #091426;
+    --gold: #c6a15b;
+    --gold-light: #e5cb91;
+    --white: #ffffff;
+    --muted: #aab2c0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "DM Sans", sans-serif;
+    color: var(--white);
+    background:
+        radial-gradient(circle at 80% 20%, rgba(198,161,91,.13), transparent 30%),
+        var(--navy-dark);
+}
+
+.pls-header {
+    min-height: 80px;
+    padding: 14px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(198,161,91,.2);
+}
+
+.pls-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.pls-brand img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.pls-brand strong,
+.pls-brand span {
+    display: block;
+}
+
+.pls-brand strong {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.pls-brand span {
+    margin-top: 5px;
+    color: var(--gold-light);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.pls-back {
+    color: var(--gold-light);
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.login-wrapper {
+    min-height: calc(100vh - 150px);
+    padding: 55px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 42px 35px;
+    border: 1px solid rgba(198,161,91,.35);
+    background: rgba(255,255,255,.045);
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.login-heading {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.login-heading span {
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.login-heading h1 {
+    margin: 15px 0 10px;
+    font-family: "Playfair Display", serif;
+    font-size: 34px;
+}
+
+.login-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #e1e5eb;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,255,255,.16);
+    outline: none;
+    background: rgba(255,255,255,.06);
+    color: white;
+    font-size: 13px;
+}
+
+.form-group input:focus {
+    border-color: var(--gold);
+}
+
+.form-group input::placeholder {
+    color: #8490a1;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 75px;
+}
+
+.show-password {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 49px;
+    padding: 0 12px;
+    border: none;
+    background: transparent;
+    color: var(--gold-light);
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.login-button {
+    width: 100%;
+    height: 49px;
+    margin-top: 8px;
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-button:hover {
+    background: var(--gold-light);
+}
+
+.login-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.login-message {
+    display: none;
+    margin-top: 17px;
+    padding: 12px;
+    border: 1px solid rgba(198,161,91,.3);
+    color: var(--gold-light);
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.login-message.error {
+    border-color: rgba(255,100,100,.5);
+    color: #ffaaaa;
+}
+
+.login-message.success {
+    border-color: rgba(100,220,150,.5);
+    color: #a7efbd;
+}
+
+.register-link {
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+.register-link a {
+    color: var(--gold-light);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back-link {
+    display: block;
+    margin-top: 20px;
+    color: #9ca8b8;
+    font-size: 10px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.pls-footer {
+    padding: 23px 7%;
+    color: #8e9aab;
+    background: #07101e;
+    font-size: 10px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.pls-footer strong {
+    display: block;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+}
+
+@media(max-width: 500px) {
+    .pls-header {
+        padding: 13px 5%;
+    }
+
+    .pls-brand strong {
+        font-size: 9px;
+    }
+
+    .pls-brand span {
+        font-size: 7px;
+    }
+
+    .login-card {
+        padding: 32px 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="pls-header">
+
+    <a href="paskibraka-learning-system.html" class="pls-brand">
+
+        <img src="images/LOGO.png" alt="Logo PPI HSU">
+
+        <div>
+            <strong>PASKIBRAKA LEARNING SYSTEM</strong>
+            <span>PPI KABUPATEN HULU SUNGAI UTARA</span>
+        </div>
+
+    </a>
+
+    <a href="paskibraka-learning-system.html" class="pls-back">
+        ← KEMBALI
+    </a>
+
+</header>
+
+<main class="login-wrapper">
+
+    <section class="login-card">
+
+        <div class="login-heading">
+
+            <span>AREA PESERTA</span>
+
+            <h1>Selamat Datang.</h1>
+
+            <p>
+                Silakan masuk menggunakan nomor HP
+                dan kata sandi yang telah didaftarkan.
+            </p>
+
+        </div>
+
+        <form id="formLogin">
+
+            <div class="form-group">
+
+                <label for="nomorHp">NOMOR HANDPHONE</label>
+
+                <input
+                    type="tel"
+                    id="nomorHp"
+                    placeholder="Contoh: 081234567890"
+                    autocomplete="tel"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">KATA SANDI</label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Masukkan kata sandi"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        id="togglePassword"
+                    >
+                        LIHAT
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                class="login-button"
+                id="tombolLogin"
+            >
+                LOGIN PESERTA →
+            </button>
+
+            <div class="login-message" id="pesanLogin"></div>
+
+        </form>
+
+        <div class="register-link">
+
+            Belum memiliki akun?
+
+            <a href="daftar-peserta.html">
+                BUAT AKUN
+            </a>
+
+        </div>
+
+        <a
+            href="paskibraka-learning-system.html"
+            class="back-link"
+        >
+            KEMBALI KE HALAMAN PLS
+        </a>
+
+    </section>
+
+</main>
+
+<footer class="pls-footer">
+
+    <strong>PASKIBRAKA LEARNING SYSTEM</strong>
+
+    PURNA PASKIBRAKA INDONESIA KABUPATEN HULU SUNGAI UTARA
+
+    <br>
+
+    © 2026 PPI HSU. Seluruh Hak Cipta Dilindungi.
+
+</footer>
+
+<script>
+
+/* ==========================================
+   KONFIGURASI APPS SCRIPT
+========================================== */
+
+const URL_APPS_SCRIPT =
+"https://script.google.com/macros/s/AKfycbxhtiV4CyeBqeAYPfNJb8V7RVLEe1AX1ozQ8jEOHzWi9872LypITOopRUVp-x3k-PJnLg/exec";
+
+/* ==========================================
+   TAMPILKAN PASSWORD
+========================================== */
+
+const togglePassword = document.getElementById("togglePassword");
+const inputPassword = document.getElementById("password");
+
+togglePassword.addEventListener("click", function() {
+
+    if (inputPassword.type === "password") {
+        inputPassword.type = "text";
+        togglePassword.textContent = "SEMBUNYI";
+    } else {
+        inputPassword.type = "password";
+        togglePassword.textContent = "LIHAT";
+    }
+
+});
+
+/* ==========================================
+   PESAN LOGIN
+========================================== */
+
+function tampilkanPesan(pesan, jenis) {
+
+    const kotak = document.getElementById("pesanLogin");
+
+    kotak.style.display = "block";
+    kotak.className = "login-message " + jenis;
+    kotak.textContent = pesan;
+
+}
+
+/* ==========================================
+   PROSES LOGIN
+========================================== */
+
+document.getElementById("formLogin").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const tombol = document.getElementById("tombolLogin");
+
+    const hp = document.getElementById("nomorHp").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!hp || !password) {
+        tampilkanPesan(
+            "Nomor HP dan kata sandi wajib diisi.",
+            "error"
+        );
+        return;
+    }
+
+    tombol.disabled = true;
+    tombol.textContent = "MEMERIKSA AKUN...";
+
+    try {
+
+        const data = new URLSearchParams();
+
+        data.append("action", "login");
+        data.append("hp", hp);
+        data.append("password", password);
+
+        const response = await fetch(URL_APPS_SCRIPT, {
+            method: "POST",
+            body: data
+        });
+
+        const hasil = await response.json();
+
+        if (!hasil.success) {
+
+            tampilkanPesan(
+                hasil.message || "Login gagal.",
+                "error"
+            );
+
+            return;
+        }
+
+        /*
+          Login berhasil.
+          Simpan identitas peserta untuk halaman
+          dashboard berikutnya.
+        */
+
+        sessionStorage.setItem(
+            "plsPeserta",
+            JSON.stringify(hasil.peserta)
+        );
+
+        tampilkanPesan(
+            "Login berhasil. Mengalihkan ke dashboard...",
+            "success"
+        );
+
+        setTimeout(function() {
+            window.location.href = "dashboard-peserta.html";
+        }, 1000);
+
+    } catch (error) {
+
+        tampilkanPesan(
+            "Tidak dapat menghubungi server. Periksa koneksi atau URL Apps Script.",
+            "error"
+        );
+
+    } finally {
+
+        tombol.disabled = false;
+        tombol.textContent = "LOGIN PESERTA →";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

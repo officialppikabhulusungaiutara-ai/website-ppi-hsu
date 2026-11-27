@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<title>Paskibraka Learning Center | PPI HSU</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{--navy:#101d35;--navy2:#182b4b;--gold:#d6ad57;--gold-light:#f3dfad;--white:#fff;--bg:#f4f6fa;--text:#263449;--muted:#78869a;--border:#e7ebf1;--green:#23865b;--red:#b52d2d;--shadow:0 12px 35px rgba(16,29,53,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+button{font-family:inherit;cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:265px;background:var(--navy);color:white;position:fixed;top:0;bottom:0;left:0;padding:25px 17px;overflow-y:auto;z-index:100;transition:.3s}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 9px 25px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brand img{width:47px;height:47px;object-fit:contain}
+.brand h2{font-size:13px;line-height:1.5;letter-spacing:.5px}
+.brand span{display:block;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:1.3px}
+.menu-label{color:#8492a9;font-size:10px;font-weight:800;letter-spacing:1.5px;margin:25px 10px 10px}
+.menu{display:flex;flex-direction:column;gap:5px}
+.menu button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 13px;border:0;border-radius:10px;background:transparent;color:#c4cede;text-align:left;font-size:12px;font-weight:600;transition:.2s}
+.menu button:hover,.menu button.active{background:rgba(214,173,87,.15);color:var(--gold-light)}
+.menu button.active{border-left:3px solid var(--gold)}
+.menu-icon{width:22px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:28px;padding:15px 10px;border-top:1px solid rgba(255,255,255,.12)}
+.sidebar-bottom p{color:#9eabc0;font-size:10px;line-height:1.7}
+.main{margin-left:265px;width:calc(100% - 265px);min-height:100vh}
+.topbar{height:72px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 35px;position:sticky;top:0;z-index:50}
+.topbar-left{display:flex;align-items:center;gap:15px}
+.topbar h3{color:var(--navy);font-size:14px}
+.topbar small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.menu-toggle{display:none;background:none;border:0;font-size:23px;color:var(--navy)}
+.profile-mini{display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800}
+.profile-mini strong{font-size:11px;color:var(--navy);display:block}
+.profile-mini small{font-size:10px;color:var(--muted)}
+.content{padding:30px 35px 45px;max-width:1500px;margin:auto}
+.page{display:none;animation:fade .3s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{color:#ad8336;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}
+.page-title{font-family:'Playfair Display',serif;color:var(--navy);font-size:29px;margin-bottom:8px}
+.page-desc{color:var(--muted);font-size:12px;line-height:1.8;max-width:750px;margin-bottom:25px}
+.hero{min-height:300px;border-radius:20px;padding:38px;display:flex;align-items:center;position:relative;overflow:hidden;color:white;background:linear-gradient(90deg,rgba(10,23,44,.96),rgba(10,23,44,.68)),url("images/PASKIBRAKA3.jpg") center/cover;box-shadow:var(--shadow)}
+.hero-content{max-width:610px;position:relative;z-index:2}
+.hero-label{color:var(--gold-light);font-size:10px;font-weight:800;letter-spacing:2px;margin-bottom:15px}
+.hero h1{font-family:'Playfair Display',serif;font-size:36px;line-height:1.2;margin-bottom:14px}
+.hero p{color:#d5dce7;font-size:12px;line-height:1.9;max-width:550px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.btn-gold,.btn-outline{border:0;border-radius:8px;padding:12px 18px;font-size:11px;font-weight:800}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-outline{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);color:white}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 16px}
+.section-heading h2{color:var(--navy);font-size:17px}
+.section-heading p{color:var(--muted);font-size:10px;margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.card{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 5px 18px rgba(16,29,53,.035)}
+.card-image{height:145px;background:#dfe5ed;overflow:hidden}
+.card-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .card-image img{transform:scale(1.05)}
+.card-body{padding:17px}
+.card-body h3{color:var(--navy);font-size:13px;margin-bottom:8px}
+.card-body p{color:var(--muted);font-size:11px;line-height:1.8;min-height:55px}
+.card-link{display:inline-block;border:0;background:none;color:#a77b2d;font-weight:800;font-size:10px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:22px}
+.stat{background:white;padding:19px;border-radius:13px;border:1px solid var(--border)}
+.stat-icon{font-size:20px;margin-bottom:10px}
+.stat strong{display:block;color:var(--navy);font-size:23px}
+.stat span{color:var(--muted);font-size:10px}
+.panel{background:white;padding:23px;border:1px solid var(--border);border-radius:15px;margin-bottom:17px;box-shadow:0 5px 18px rgba(16,29,53,.025)}
+.panel h3{color:var(--navy);font-size:15px;margin-bottom:12px}
+.panel p{color:#65748a;font-size:12px;line-height:1.9;margin-bottom:10px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.info-item{background:#f7f8fb;border-radius:10px;padding:17px}
+.info-item h4{color:var(--navy);font-size:12px;margin-bottom:7px}
+.info-item p{font-size:11px;margin:0}
+.timeline{border-left:2px solid #e5d3aa;margin:20px 0 10px 8px;padding-left:23px}
+.timeline-item{position:relative;padding-bottom:24px}
+.timeline-item:before{content:"";position:absolute;left:-30px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid #fff3d8}
+.timeline-item strong{color:var(--navy);font-size:12px}
+.timeline-item p{margin:6px 0 0}
+.lesson-list{display:grid;gap:11px}
+.lesson{display:flex;gap:14px;align-items:flex-start;background:white;border:1px solid var(--border);border-radius:12px;padding:17px}
+.lesson-icon{width:42px;height:42px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#f7f0e2;border-radius:11px;font-size:20px}
+.lesson h4{color:var(--navy);font-size:12px;margin-bottom:5px}
+.lesson p{color:var(--muted);font-size:11px;line-height:1.7}
+.quiz-banner{background:linear-gradient(120deg,var(--navy),#263f65);color:white;border-radius:17px;padding:27px;margin-bottom:20px}
+.quiz-banner h2{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:9px}
+.quiz-banner p{color:#d0d8e5;font-size:11px;line-height:1.8}
+.quiz-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0}
+.rule{background:white;border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+.rule strong{display:block;font-size:25px;color:var(--navy)}
+.rule span{font-size:10px;color:var(--muted)}
+.quiz-card{background:white;padding:22px;border-radius:14px;border:1px solid var(--border);margin-bottom:15px}
+.quiz-card h3{font-size:14px;color:var(--navy);margin-bottom:8px}
+.quiz-card p{font-size:11px;color:var(--muted);line-height:1.8}
+.quiz-status{display:inline-block;padding:7px 11px;background:#fff4dc;color:#926b23;font-size:10px;font-weight:800;border-radius:20px;margin-top:12px}
+.quiz-status.used{background:#fce8e8;color:#a52d2d}
+.quiz-status.ready{background:#e4f5eb;color:#187447}
+.quiz-action{margin-top:18px}
+.quiz-primary{background:var(--gold);color:var(--navy);border:0;border-radius:9px;padding:13px 20px;font-size:11px;font-weight:800}
+.quiz-primary:disabled{opacity:.5;cursor:not-allowed}
+.quiz-secondary{background:#edf0f5;color:var(--navy);border:0;border-radius:9px;padding:12px 17px;font-size:11px;font-weight:800}
+.quiz-question{background:white;border:1px solid var(--border);border-radius:14px;padding:22px;margin-top:18px}
+.quiz-question h3{color:var(--navy);font-size:15px;line-height:1.7;margin:12px 0 18px}
+.quiz-number{color:#a77b2d;font-size:10px;font-weight:800}
+.quiz-option{display:flex;align-items:flex-start;gap:11px;padding:14px;border:1px solid var(--border);border-radius:9px;margin-top:10px;cursor:pointer;color:var(--text);font-size:12px;line-height:1.6;transition:.2s}
+.quiz-option:has(input:checked){border-color:var(--gold);background:#fff9ec}
+.quiz-option input{margin-top:3px;accent-color:#b98c36;flex-shrink:0}
+.quiz-option:hover{border-color:var(--gold);background:#fffdf7}
+.quiz-navigation{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.quiz-progress{height:7px;background:#e9edf3;border-radius:20px;overflow:hidden;margin-top:14px}
+.quiz-progress-bar{height:100%;background:var(--gold);transition:width .3s}
+.quiz-result{background:white;border:1px solid var(--border);border-radius:14px;padding:22px;margin-top:18px}
+.quiz-score{text-align:center;background:var(--navy);color:white;padding:25px;border-radius:13px;margin-bottom:20px}
+.quiz-score strong{display:block;font-size:42px;color:var(--gold);margin:8px 0}
+.quiz-review{padding:15px 0;border-bottom:1px solid var(--border)}
+.quiz-review h4{color:var(--navy);font-size:12px;line-height:1.7;margin-bottom:9px}
+.quiz-review p{font-size:11px;line-height:1.8;color:var(--muted);margin-top:5px}
+.quiz-correct{color:#187447!important;font-weight:800}
+.quiz-wrong{color:#b52d2d!important;font-weight:800}
+.profile-card{display:flex;align-items:center;gap:20px;padding:25px;background:linear-gradient(120deg,var(--navy),#263f65);color:white;border-radius:15px;margin-bottom:20px}
+.profile-avatar{width:70px;height:70px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:800}
+.profile-card h2{font-size:17px;margin-bottom:5px}
+.profile-card p{color:#d0d8e5;font-size:11px}
+.data-table{width:100%;border-collapse:collapse}
+.data-table td{padding:14px 8px;border-bottom:1px solid var(--border);font-size:11px}
+.data-table td:first-child{color:var(--muted);width:38%}
+.data-table td:last-child{color:var(--navy);font-weight:700}
+.history-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:18px}
+.history-stat{background:#f7f8fb;border:1px solid var(--border);border-radius:11px;padding:17px}
+.history-stat strong{display:block;font-size:23px;color:var(--navy)}
+.history-stat span{font-size:10px;color:var(--muted)}
+.history-table-wrap{overflow-x:auto}
+.history-table{width:100%;border-collapse:collapse;min-width:520px}
+.history-table th,.history-table td{padding:13px 10px;text-align:left;border-bottom:1px solid var(--border);font-size:11px}
+.history-table th{color:var(--muted);font-size:10px;background:#f7f8fb}
+.history-table td{color:var(--navy)}
+.status-selesai{color:#187447;font-weight:800}
+.empty-history{padding:25px;text-align:center;color:var(--muted);font-size:12px;background:#f7f8fb;border-radius:10px}
+.footer{margin-top:35px;padding:20px 0;border-top:1px solid var(--border);color:var(--muted);font-size:10px;text-align:center}
+
+/* MODUL MENGENAL DAN TAHAPAN SELEKSI */
+.intro-banner{background:linear-gradient(120deg,#101d35,#263f65);color:white;border-radius:17px;padding:25px;margin-bottom:20px;position:relative;overflow:hidden}
+.intro-banner .tag{color:var(--gold-light);font-size:10px;font-weight:800;letter-spacing:2px}
+.intro-banner h2{font-family:'Playfair Display',serif;font-size:25px;margin:10px 0}
+.intro-banner p{color:#d6deea;font-size:12px;line-height:1.9;max-width:700px}
+.intro-banner .intro-symbol{font-size:48px;margin-top:12px}
+.learn-progress{background:white;padding:17px;border:1px solid var(--border);border-radius:13px;margin-bottom:20px}
+.learn-progress-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.learn-progress-track{height:9px;background:#e9edf3;border-radius:20px;overflow:hidden}
+.learn-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#b98c36,#e7c979);border-radius:20px;transition:.3s}
+.learn-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
+.learn-menu{background:white;border:1px solid var(--border);border-radius:14px;padding:13px;position:sticky;top:90px}
+.learn-menu-title{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px;padding:8px 9px 12px}
+.learn-menu-list{display:grid;gap:4px}
+.learn-topic{width:100%;border:0;background:transparent;padding:12px 10px;border-radius:9px;text-align:left;display:flex;align-items:center;gap:10px;color:#526176;font-size:11px;font-weight:700}
+.learn-topic:hover{background:#f7f3e9}
+.learn-topic.active{background:#fff5df;color:#8b6728}
+.learn-topic.done .topic-check{background:#e2f4e9;color:#187447}
+.topic-icon{font-size:17px;width:24px;text-align:center}
+.topic-check{margin-left:auto;font-size:11px}
+.learn-content{min-width:0}
+.learn-article{background:white;border:1px solid var(--border);border-radius:14px;padding:25px;min-height:360px}
+.learn-article .article-label{color:#a77b2d;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.learn-article h2{font-family:'Playfair Display',serif;color:var(--navy);font-size:24px;margin:12px 0}
+.learn-article p{font-size:12px;color:#65748a;line-height:2;margin:12px 0}
+.learn-article h3{font-size:14px;color:var(--navy);margin:22px 0 9px}
+.learn-article ul{padding-left:20px;margin:10px 0}
+.learn-article li{font-size:12px;line-height:1.9;color:#65748a;margin-bottom:7px}
+.learn-highlight{background:#fff8e9;border-left:4px solid var(--gold);border-radius:8px;padding:15px;margin:18px 0}
+.learn-highlight strong{display:block;color:var(--navy);font-size:12px;margin-bottom:5px}
+.learn-highlight p{margin:0;font-size:11px}
+.learn-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.learn-nav button{border:0;border-radius:9px;padding:12px 16px;font-size:11px;font-weight:800}
+.learn-prev{background:#edf0f5;color:var(--navy)}
+.learn-next{background:var(--gold);color:var(--navy)}
+.learn-complete{background:#e4f5eb;color:#187447;border:0;border-radius:9px;padding:12px 16px;font-size:11px;font-weight:800;margin-top:18px}
+.learn-complete:disabled{opacity:.7;cursor:default}
+.selection-banner{background:#fff8e9;border:1px solid #f0dfb8;border-radius:13px;padding:18px;margin:24px 0}
+.selection-banner h3{font-size:14px;color:var(--navy);margin-bottom:7px}
+.selection-banner p{font-size:11px;color:#65748a;line-height:1.8}
+.selection-flow{display:grid;gap:12px;margin-top:17px}
+.selection-step{background:white;border:1px solid var(--border);border-radius:13px;overflow:hidden}
+.selection-step button{width:100%;border:0;background:white;padding:17px;display:flex;align-items:center;gap:13px;text-align:left}
+.selection-step button:hover{background:#fffdf7}
+.step-number{width:38px;height:38px;border-radius:11px;background:#f7f0e2;color:#8b6728;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.step-heading{flex:1}
+.step-heading strong{display:block;color:var(--navy);font-size:12px}
+.step-heading small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.step-arrow{color:#a77b2d;font-size:17px;transition:.2s}
+.selection-step.open .step-arrow{transform:rotate(180deg)}
+.step-detail{display:none;padding:0 18px 18px 68px}
+.selection-step.open .step-detail{display:block}
+.step-detail h4{font-size:11px;color:var(--navy);margin:13px 0 6px}
+.step-detail p,.step-detail li{font-size:11px;color:#65748a;line-height:1.8}
+.step-detail ul{padding-left:17px}
+.step-detail li{margin:5px 0}
+.step-note{background:#f7f8fb;border-radius:8px;padding:11px;margin-top:12px;font-size:10px;line-height:1.8;color:#65748a}
+.selection-note{font-size:10px;color:var(--muted);line-height:1.8;margin-top:15px}
+@media(max-width:950px){
+.sidebar{transform:translateX(-100%)}
+.sidebar.show{transform:translateX(0)}
+.main{margin-left:0;width:100%}
+.menu-toggle{display:block}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.learn-layout{grid-template-columns:1fr}
+.learn-menu{position:static}
+.learn-menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+}
+@media(max-width:600px){
+.topbar{padding:0 16px;height:65px}
+.content{padding:20px 15px 35px}
+.profile-mini strong{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero{min-height:310px;padding:25px 20px;background-position:center}
+.hero h1{font-size:29px}
+.page-title{font-size:25px}
+.grid,.stats,.quiz-rules,.info-grid,.history-summary{grid-template-columns:1fr}
+.card-image{height:175px}
+.section-heading{align-items:flex-start;flex-direction:column}
+.profile-card{padding:18px}
+.quiz-navigation{flex-wrap:wrap}
+.quiz-navigation button{flex:1}
+.learn-menu-list{grid-template-columns:1fr}
+.learn-article{padding:19px}
+.learn-article h2{font-size:21px}
+.learn-nav{flex-wrap:wrap}
+.learn-nav button{flex:1}
+.step-detail{padding-left:18px}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+<img src="images/LOGO.png" alt="Logo PPI HSU">
+<h2>PASKIBRAKA<span>LEARNING CENTER</span></h2>
+</div>
+<div class="menu-label">MENU UTAMA</div>
+<nav class="menu">
+<button class="active" onclick="bukaHalaman('beranda',this)"><span class="menu-icon">⌂</span> Beranda</button>
+<button onclick="bukaHalaman('mengenal',this)"><span class="menu-icon">◎</span> Mengenal Paskibraka</button>
+<button onclick="bukaHalaman('sejarah',this)"><span class="menu-icon">◷</span> Sejarah Paskibraka</button>
+<button onclick="bukaHalaman('materi',this)"><span class="menu-icon">▤</span> Materi Kepaskibrakaan</button>
+<button onclick="bukaHalaman('upacara',this)"><span class="menu-icon">⚑</span> Tata Upacara</button>
+<button onclick="bukaHalaman('twk',this)"><span class="menu-icon">✦</span> Wawasan Kebangsaan</button>
+<button onclick="bukaHalaman('karakter',this)"><span class="menu-icon">♙</span> Kepemimpinan & Karakter</button>
+<div class="menu-label">EVALUASI</div>
+<button onclick="bukaHalaman('kuis',this)"><span class="menu-icon">✎</span> Kuis Interaktif</button>
+<button onclick="bukaHalaman('simulasi',this)"><span class="menu-icon">▣</span> Simulasi CAT</button>
+<button onclick="bukaHalaman('hasil',this)"><span class="menu-icon">▥</span> Hasil Belajar</button>
+<div class="menu-label">AKUN</div>
+<button onclick="bukaHalaman('profil',this)"><span class="menu-icon">♙</span> Profil Peserta</button>
+<button onclick="keluar()"><span class="menu-icon">⇥</span> Keluar</button>
+</nav>
+<div class="sidebar-bottom"><p>Purna Paskibraka Indonesia<br>Kabupaten Hulu Sungai Utara<br>Paskibraka Learning Center</p></div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div class="topbar-left">
+<button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+<div><h3>PASKIBRAKA LEARNING CENTER</h3><small>Ruang belajar dan pengembangan calon Paskibraka</small></div>
+</div>
+<div class="profile-mini">
+<div class="avatar" id="avatarTop">P</div>
+<div><strong id="namaTop">Peserta</strong><small>Peserta PLS</small></div>
+</div>
+</header>
+
+<div class="content">
+
+<section class="page active" id="beranda">
+<div class="hero">
+<div class="hero-content">
+<div class="hero-label">PPI KABUPATEN HULU SUNGAI UTARA</div>
+<h1>Selamat Datang di Paskibraka Learning Center</h1>
+<p>Tempat belajar, mengenal, dan mengembangkan pengetahuan tentang Paskibraka. Persiapkan dirimu menjadi generasi yang disiplin, berkarakter, berwawasan kebangsaan, dan memiliki jiwa kepemimpinan.</p>
+<div class="hero-actions">
+<button class="btn-gold" onclick="bukaHalaman('mengenal')">MULAI BELAJAR →</button>
+<button class="btn-outline" onclick="bukaHalaman('kuis')">KUIS INTERAKTIF</button>
+</div>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><div class="stat-icon">📚</div><strong>07</strong><span>Bidang Pembelajaran</span></div>
+<div class="stat"><div class="stat-icon">📝</div><strong>100</strong><span>Bank Soal Kuis</span></div>
+<div class="stat"><div class="stat-icon">🎯</div><strong>01</strong><span>Kesempatan Kuis Harian</span></div>
+</div>
+<div class="section-heading"><div><h2>Jelajahi Pembelajaran</h2><p>Kenali materi yang tersedia di Paskibraka Learning Center.</p></div></div>
+<div class="grid">
+<div class="card"><div class="card-image"><img id="fotoMengenal" alt="Mengenal Paskibraka"></div><div class="card-body"><h3>Mengenal Paskibraka</h3><p>Pelajari pengertian, tugas, fungsi, dan tujuan pembentukan Paskibraka.</p><button class="card-link" onclick="bukaHalaman('mengenal')">PELAJARI →</button></div></div>
+<div class="card"><div class="card-image"><img id="fotoSejarah" alt="Sejarah Paskibraka"></div><div class="card-body"><h3>Sejarah Paskibraka</h3><p>Kenali perjalanan sejarah Paskibraka dan perkembangan pengibaran bendera.</p><button class="card-link" onclick="bukaHalaman('sejarah')">PELAJARI →</button></div></div>
+<div class="card"><div class="card-image"><img id="fotoMateri" alt="Materi Kepaskibrakaan"></div><div class="card-body"><h3>Materi Kepaskibrakaan</h3><p>Pelajari dasar-dasar baris-berbaris, formasi, dan pelaksanaan tugas.</p><button class="card-link" onclick="bukaHalaman('materi')">PELAJARI →</button></div></div>
+</div>
+<div class="section-heading"><div><h2>Pengembangan Diri</h2><p>Pengetahuan dan karakter sebagai bekal calon Paskibraka.</p></div></div>
+<div class="grid">
+<div class="card"><div class="card-body"><h3>⚑ Tata Upacara</h3><p>Kenali tata upacara bendera, susunan acara, dan kelengkapan upacara.</p><button class="card-link" onclick="bukaHalaman('upacara')">PELAJARI →</button></div></div>
+<div class="card"><div class="card-body"><h3>🇮🇩 Wawasan Kebangsaan</h3><p>Perdalam pemahaman Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika.</p><button class="card-link" onclick="bukaHalaman('twk')">PELAJARI →</button></div></div>
+<div class="card"><div class="card-body"><h3>⭐ Kepemimpinan & Karakter</h3><p>Bangun kedisiplinan, tanggung jawab, integritas, dan kerja sama.</p><button class="card-link" onclick="bukaHalaman('karakter')">PELAJARI →</button></div></div>
+</div>
+</section>
+
+<!-- MENGENAL PASKIBRAKA -->
+<section class="page" id="mengenal">
+<div class="eyebrow">PEMBELAJARAN 01 • MODUL INTERAKTIF</div>
+<h1 class="page-title">Mengenal Paskibraka</h1>
+<p class="page-desc">Pelajari Paskibraka secara bertahap, mulai dari pengertian, tugas, nilai, hingga memahami perjalanan seleksi dari sekolah sampai tingkat nasional.</p>
+
+<div class="intro-banner">
+<div class="tag">PASKIBRAKA LEARNING CENTER</div>
+<h2>Kenali Peranmu, Pahami Tanggung Jawabmu</h2>
+<p>Paskibraka bukan sekadar barisan pengibar bendera. Di dalamnya terdapat pembinaan karakter, kedisiplinan, kepemimpinan, tanggung jawab, dan semangat kebangsaan.</p>
+<div class="intro-symbol">🇮🇩</div>
+</div>
+
+<div class="learn-progress">
+<div class="learn-progress-top">
+<span>PROGRES PEMBELAJARAN</span>
+<span id="learnProgressText">0 dari 5 materi selesai</span>
+</div>
+<div class="learn-progress-track"><div class="learn-progress-fill" id="learnProgressFill"></div></div>
+</div>
+
+<div class="learn-layout">
+<aside class="learn-menu">
+<div class="learn-menu-title">DAFTAR MATERI</div>
+<div class="learn-menu-list" id="learnMenuList">
+<button class="learn-topic active" onclick="bukaMateri(0)"><span class="topic-icon">📖</span> Pengertian Paskibraka <span class="topic-check"></span></button>
+<button class="learn-topic" onclick="bukaMateri(1)"><span class="topic-icon">🎯</span> Tujuan dan Fungsi <span class="topic-check"></span></button>
+<button class="learn-topic" onclick="bukaMateri(2)"><span class="topic-icon">🇮🇩</span> Tugas Paskibraka <span class="topic-check"></span></button>
+<button class="learn-topic" onclick="bukaMateri(3)"><span class="topic-icon">⭐</span> Nilai dan Karakter <span class="topic-check"></span></button>
+<button class="learn-topic" onclick="bukaMateri(4)"><span class="topic-icon">🤝</span> Peran Setelah Bertugas <span class="topic-check"></span></button>
+</div>
+</aside>
+
+<div class="learn-content">
+<article class="learn-article" id="learnArticle"></article>
+<div class="learn-nav">
+<button class="learn-prev" id="learnPrev" onclick="materiSebelumnya()">← MATERI SEBELUMNYA</button>
+<button class="learn-next" id="learnNext" onclick="materiBerikutnya()">MATERI BERIKUTNYA →</button>
+</div>
+<button class="learn-complete" id="learnComplete" onclick="tandaiMateriSelesai()">✓ TANDAI MATERI SELESAI</button>
+</div>
+</div>
+
+<!-- TAHAPAN SELEKSI -->
+<div class="section-heading">
+<div>
+<h2>Memahami Tahapan Seleksi Paskibraka</h2>
+<p>Kenali perjalanan calon Paskibraka dari lingkungan sekolah hingga tingkat nasional.</p>
+</div>
+</div>
+
+<div class="selection-banner">
+<h3>🎯 Bagaimana perjalanan seorang calon Paskibraka?</h3>
+<p>Seleksi Paskibraka merupakan proses penjaringan dan penilaian untuk memilih putra-putri terbaik. Peserta perlu memahami bahwa setiap tingkat memiliki proses, penyelenggara, dan ketentuan yang harus diikuti. Tidak semua peserta otomatis melanjutkan ke tingkat berikutnya.</p>
+</div>
+
+<div class="selection-flow">
+
+<div class="selection-step">
+<button type="button" onclick="toggleTahapan(this)">
+<span class="step-number">01</span>
+<span class="step-heading"><strong>Penjaringan di Tingkat Sekolah</strong><small>Awal perjalanan calon Paskibraka</small></span>
+<span class="step-arrow">⌄</span>
+</button>
+<div class="step-detail">
+<h4>Apa yang terjadi pada tahap ini?</h4>
+<p>Informasi seleksi mulai disampaikan kepada siswa melalui sekolah atau pihak yang berwenang. Calon peserta mencari informasi resmi, memahami persyaratan, dan mempersiapkan diri untuk mengikuti proses pendaftaran sesuai mekanisme daerah.</p>
+<h4>Apa yang perlu dipersiapkan?</h4>
+<ul>
+<li>Mencari informasi jadwal dan persyaratan seleksi tahun berjalan.</li>
+<li>Memastikan data diri dan dokumen persyaratan telah disiapkan.</li>
+<li>Meminta informasi kepada pihak sekolah atau panitia seleksi.</li>
+<li>Menjaga kesehatan dan mulai membangun kebiasaan disiplin.</li>
+</ul>
+<h4>Hal yang perlu dipahami</h4>
+<p>Penjaringan sekolah dapat berbeda-beda di setiap daerah. Sekolah dapat berperan dalam penyampaian informasi, pendataan, rekomendasi, atau fasilitasi calon peserta sesuai ketentuan panitia.</p>
+<div class="step-note">💡 Tips calon peserta: jangan hanya mengandalkan informasi dari teman atau media sosial. Pastikan informasi seleksi berasal dari sekolah atau panitia resmi.</div>
+</div>
+</div>
+
+<div class="selection-step">
+<button type="button" onclick="toggleTahapan(this)">
+<span class="step-number">02</span>
+<span class="step-heading"><strong>Seleksi Tingkat Kabupaten/Kota</strong><small>Seleksi calon Paskibraka di daerah</small></span>
+<span class="step-arrow">⌄</span>
+</button>
+<div class="step-detail">
+<h4>Apa yang terjadi pada tahap ini?</h4>
+<p>Calon peserta mengikuti proses seleksi yang diselenggarakan oleh panitia tingkat kabupaten/kota. Tahapan dan metode penilaian mengikuti pedoman resmi yang berlaku pada tahun pelaksanaan.</p>
+<h4>Aspek yang perlu dipahami dan dipersiapkan</h4>
+<ul>
+<li>Persyaratan administrasi dan kelengkapan dokumen.</li>
+<li>Kondisi kesehatan dan kesiapan fisik sesuai ketentuan.</li>
+<li>Pengetahuan kebangsaan dan pemahaman Pancasila.</li>
+<li>Kepribadian, kedisiplinan, sikap, dan kemampuan bekerja sama.</li>
+<li>Kemampuan atau materi lain yang ditentukan panitia seleksi.</li>
+</ul>
+<h4>Bagaimana melanjutkan ke tahap berikutnya?</h4>
+<p>Peserta yang memenuhi ketentuan dan memperoleh hasil sesuai kriteria seleksi dapat ditetapkan atau direkomendasikan untuk mengikuti proses seleksi pada tingkat selanjutnya sesuai mekanisme yang berlaku.</p>
+<div class="step-note">💡 Tips calon peserta: pahami seluruh persyaratan resmi. Jangan menganggap kemampuan baris-berbaris saja sudah cukup untuk menentukan kelulusan.</div>
+</div>
+</div>
+
+<div class="selection-step">
+<button type="button" onclick="toggleTahapan(this)">
+<span class="step-number">03</span>
+<span class="step-heading"><strong>Seleksi Tingkat Provinsi</strong><small>Penjaringan calon perwakilan provinsi</small></span>
+<span class="step-arrow">⌄</span>
+</button>
+<div class="step-detail">
+<h4>Apa yang terjadi pada tahap ini?</h4>
+<p>Peserta yang memenuhi ketentuan dari kabupaten/kota mengikuti seleksi tingkat provinsi. Proses ini menjadi bagian dari penentuan calon yang akan mewakili provinsi pada tingkat nasional, sesuai kuota dan ketentuan yang berlaku.</p>
+<h4>Apa yang perlu dipersiapkan?</h4>
+<ul>
+<li>Menjaga kondisi kesehatan dan kebugaran.</li>
+<li>Memperdalam wawasan kebangsaan dan pengetahuan umum.</li>
+<li>Menjaga sikap, etika, kedisiplinan, serta kepercayaan diri.</li>
+<li>Memahami bahwa peserta akan membawa nama daerah asal.</li>
+<li>Mengikuti seluruh arahan panitia dan jadwal seleksi.</li>
+</ul>
+<h4>Bagaimana hasil seleksinya?</h4>
+<p>Hasil seleksi digunakan untuk menentukan peserta yang memenuhi kriteria sesuai ketentuan tingkat provinsi. Tidak semua peserta yang mengikuti seleksi provinsi otomatis menjadi wakil provinsi di tingkat nasional.</p>
+<div class="step-note">💡 Tips calon peserta: persiapkan diri secara menyeluruh. Kemampuan berkomunikasi, sikap, pengetahuan, kesehatan, dan karakter juga perlu diperhatikan sesuai instrumen seleksi.</div>
+</div>
+</div>
+
+<div class="selection-step">
+<button type="button" onclick="toggleTahapan(this)">
+<span class="step-number">04</span>
+<span class="step-heading"><strong>Seleksi Tingkat Nasional</strong><small>Seleksi calon Paskibraka perwakilan provinsi</small></span>
+<span class="step-arrow">⌄</span>
+</button>
+<div class="step-detail">
+<h4>Apa yang terjadi pada tahap ini?</h4>
+<p>Peserta yang terpilih dan memenuhi persyaratan untuk mewakili provinsi mengikuti proses seleksi tingkat nasional sesuai mekanisme yang ditetapkan oleh penyelenggara nasional.</p>
+<h4>Apa yang perlu dipersiapkan?</h4>
+<ul>
+<li>Memastikan seluruh persyaratan dan dokumen sesuai ketentuan.</li>
+<li>Mempertahankan kondisi kesehatan dan kesiapan fisik.</li>
+<li>Memiliki pemahaman kebangsaan dan pengetahuan yang baik.</li>
+<li>Menunjukkan kedisiplinan, integritas, tanggung jawab, dan sikap positif.</li>
+<li>Siap mengikuti rangkaian seleksi dan arahan penyelenggara.</li>
+</ul>
+<h4>Apakah semua peserta seleksi nasional menjadi Paskibraka nasional?</h4>
+<p>Tidak. Peserta tetap mengikuti proses penilaian dan penetapan sesuai ketentuan. Hanya peserta yang memenuhi kriteria dan ditetapkan melalui mekanisme resmi yang dapat menjadi Paskibraka tingkat nasional.</p>
+<div class="step-note">💡 Tips calon peserta: jadikan kesempatan mewakili provinsi sebagai amanah. Tetap rendah hati, disiplin, dan fokus menjalani seluruh proses seleksi.</div>
+</div>
+</div>
+
+<div class="selection-step">
+<button type="button" onclick="toggleTahapan(this)">
+<span class="step-number">05</span>
+<span class="step-heading"><strong>Penetapan dan Pemusatan Pendidikan/Pelatihan</strong><small>Persiapan menjalankan tugas Paskibraka</small></span>
+<span class="step-arrow">⌄</span>
+</button>
+<div class="step-detail">
+<h4>Apa yang terjadi pada tahap ini?</h4>
+<p>Peserta yang telah ditetapkan sebagai Paskibraka mengikuti proses pendidikan dan pelatihan sesuai tingkat penugasan. Kegiatan ini mempersiapkan peserta agar mampu melaksanakan tugas dengan baik dan bertanggung jawab.</p>
+<h4>Apa yang dipelajari?</h4>
+<ul>
+<li>Latihan dan pemantapan keterampilan baris-berbaris.</li>
+<li>Koordinasi dan kekompakan pasukan.</li>
+<li>Pemahaman tata upacara dan rangkaian tugas.</li>
+<li>Pembinaan karakter, kepemimpinan, dan kedisiplinan.</li>
+<li>Penanaman nilai kebangsaan dan tanggung jawab.</li>
+</ul>
+<h4>Hal yang harus dijaga</h4>
+<p>Peserta perlu menjaga kesehatan, mengikuti arahan pelatih, menghargai rekan satu tim, dan melaksanakan seluruh proses pembinaan dengan sungguh-sungguh.</p>
+<div class="step-note">💡 Ingat: terpilih menjadi Paskibraka bukan akhir perjalanan. Itu merupakan amanah dan tanggung jawab yang harus dijalankan dengan sebaik-baiknya.</div>
+</div>
+</div>
+
+</div><div class="panel" style="margin-top:18px">
+<h3>📌 Hal Penting yang Harus Diingat Calon Paskibraka</h3>
+<p>1. Pelajari informasi dan persyaratan seleksi resmi pada tahun berjalan.</p>
+<p>2. Setiap daerah dapat memiliki mekanisme teknis penjaringan dan seleksi sesuai pedoman yang berlaku.</p>
+<p>3. Seleksi tidak hanya berkaitan dengan kemampuan baris-berbaris.</p>
+<p>4. Kesehatan, administrasi, pengetahuan, sikap, karakter, dan aspek lain dinilai sesuai ketentuan seleksi.</p>
+<p>5. Tidak semua peserta otomatis melanjutkan ke tingkat berikutnya.</p>
+<p>6. Kelulusan dan penetapan peserta harus mengikuti keputusan panitia atau pihak yang berwenang.</p>
+</div>
+
+<p class="selection-note">Catatan pembelajaran: uraian ini merupakan gambaran umum perjalanan seleksi. Nama tahapan, persyaratan, instrumen penilaian, jadwal, kuota, dan mekanisme penetapan harus selalu disesuaikan dengan pedoman resmi seleksi Paskibraka pada tahun pelaksanaan.</p>
+</section>
+
+<section class="page" id="sejarah">
+<div class="eyebrow">PEMBELAJARAN 02</div>
+<h1 class="page-title">Sejarah Paskibraka</h1>
+<p class="page-desc">Mengenal latar belakang dan perjalanan Paskibraka sebagai bagian dari tradisi peringatan kemerdekaan Indonesia.</p>
+<div class="panel">
+<h3>Perjalanan Sejarah</h3>
+<p>Sejarah Paskibraka berkaitan erat dengan perjalanan bangsa Indonesia dalam mempertahankan kemerdekaan dan menjaga kehormatan Bendera Pusaka.</p>
+<div class="timeline">
+<div class="timeline-item"><strong>17 Agustus 1945</strong><p>Proklamasi Kemerdekaan Republik Indonesia dan pengibaran Sang Merah Putih.</p></div>
+<div class="timeline-item"><strong>Awal Tradisi Pasukan Pengibar</strong><p>Gagasan pembentukan pasukan pengibar bendera berkembang dalam rangkaian peringatan kemerdekaan.</p></div>
+<div class="timeline-item"><strong>Perkembangan Paskibraka</strong><p>Pasukan pengibar bendera berkembang menjadi kegiatan pembinaan generasi muda yang memiliki nilai kedisiplinan dan kebangsaan.</p></div>
+<div class="timeline-item"><strong>Perkembangan Masa Kini</strong><p>Pembinaan Paskibraka terus berkembang mengikuti ketentuan dan kebijakan pemerintah.</p></div>
+</div>
+</div>
+<div class="panel"><h3>Catatan Pembelajaran</h3><p>Materi sejarah ini merupakan pengantar. Tanggal, tokoh, dan perkembangan kelembagaan akan dilengkapi serta diverifikasi menggunakan sumber sejarah dan regulasi resmi sebelum dijadikan materi final pembelajaran.</p></div>
+</section>
+
+<section class="page" id="materi">
+<div class="eyebrow">PEMBELAJARAN 03</div>
+<h1 class="page-title">Materi Kepaskibrakaan</h1>
+<p class="page-desc">Materi dasar yang membantu peserta memahami pengetahuan dan keterampilan dalam pelaksanaan tugas Paskibraka.</p>
+<div class="lesson-list">
+<div class="lesson"><div class="lesson-icon">🫡</div><div><h4>Peraturan Baris-Berbaris (PBB)</h4><p>Mengenal sikap sempurna, istirahat, penghormatan, hadap, langkah, dan gerakan dasar lainnya.</p></div></div>
+<div class="lesson"><div class="lesson-icon">🚩</div><div><h4>Formasi Pasukan</h4><p>Mengenal susunan pasukan, posisi anggota, dan koordinasi dalam sebuah formasi.</p></div></div>
+<div class="lesson"><div class="lesson-icon">🇮🇩</div><div><h4>Pengibaran dan Penurunan Bendera</h4><p>Memahami rangkaian tugas, koordinasi, dan tanggung jawab dalam upacara bendera.</p></div></div>
+<div class="lesson"><div class="lesson-icon">👥</div><div><h4>Pembinaan dan Kerja Sama</h4><p>Memahami pentingnya komunikasi, kekompakan, dan kedisiplinan selama pembinaan.</p></div></div>
+</div>
+</section>
+
+<section class="page" id="upacara">
+<div class="eyebrow">PEMBELAJARAN 04</div>
+<h1 class="page-title">Tata Upacara</h1>
+<p class="page-desc">Memahami unsur dan rangkaian pelaksanaan upacara bendera.</p>
+<div class="panel"><h3>Mengenal Upacara Bendera</h3><p>Upacara bendera merupakan kegiatan resmi yang dilaksanakan dengan susunan acara, tata tempat, petugas, dan ketentuan sesuai jenis upacara yang diselenggarakan.</p></div>
+<div class="info-grid">
+<div class="info-item"><h4>1. Unsur Petugas</h4><p>Mengenal pembina upacara, pemimpin upacara, pengatur upacara, dan petugas lainnya.</p></div>
+<div class="info-item"><h4>2. Peserta Upacara</h4><p>Memahami posisi dan tanggung jawab peserta dalam pelaksanaan upacara.</p></div>
+<div class="info-item"><h4>3. Perlengkapan</h4><p>Mengenal bendera, tiang bendera, perangkat suara, dan perlengkapan pendukung.</p></div>
+<div class="info-item"><h4>4. Rangkaian Acara</h4><p>Memahami susunan kegiatan berdasarkan ketentuan upacara yang digunakan.</p></div>
+</div>
+</section>
+
+<section class="page" id="twk">
+<div class="eyebrow">PEMBELAJARAN 05</div>
+<h1 class="page-title">Wawasan Kebangsaan</h1>
+<p class="page-desc">Memperkuat pemahaman peserta tentang dasar negara, konstitusi, persatuan, dan kehidupan berbangsa.</p>
+<div class="lesson-list">
+<div class="lesson"><div class="lesson-icon">🇮🇩</div><div><h4>Pancasila</h4><p>Mempelajari kedudukan Pancasila sebagai dasar negara dan ideologi bangsa Indonesia.</p></div></div>
+<div class="lesson"><div class="lesson-icon">📜</div><div><h4>UUD Negara Republik Indonesia Tahun 1945</h4><p>Mengenal konstitusi negara dan pokok-pokok kehidupan ketatanegaraan.</p></div></div>
+<div class="lesson"><div class="lesson-icon">🏛️</div><div><h4>Negara Kesatuan Republik Indonesia</h4><p>Memahami bentuk negara, persatuan wilayah, dan pentingnya menjaga keutuhan NKRI.</p></div></div>
+<div class="lesson"><div class="lesson-icon">🤝</div><div><h4>Bhinneka Tunggal Ika</h4><p>Memahami keberagaman sebagai kekuatan bangsa dan pentingnya toleransi.</p></div></div>
+</div>
+</section>
+
+<section class="page" id="karakter">
+<div class="eyebrow">PEMBELAJARAN 06</div>
+<h1 class="page-title">Kepemimpinan & Karakter</h1>
+<p class="page-desc">Menyiapkan generasi muda yang memiliki karakter kuat, mampu bekerja sama, dan bertanggung jawab.</p>
+<div class="info-grid">
+<div class="info-item"><h4>⭐ Disiplin</h4><p>Mampu menaati aturan, menghargai waktu, dan melaksanakan tanggung jawab.</p></div>
+<div class="info-item"><h4>🛡️ Integritas</h4><p>Menjunjung kejujuran dan kesesuaian antara perkataan dengan tindakan.</p></div>
+<div class="info-item"><h4>🤝 Kerja Sama</h4><p>Menghargai perbedaan dan mengutamakan tujuan bersama.</p></div>
+<div class="info-item"><h4>🎯 Tanggung Jawab</h4><p>Berani menjalankan tugas dan menerima konsekuensi dari tindakan.</p></div>
+<div class="info-item"><h4>🗣️ Komunikasi</h4><p>Mampu menyampaikan pendapat dan mendengarkan orang lain dengan baik.</p></div>
+<div class="info-item"><h4>🏅 Keteladanan</h4><p>Menjadi contoh positif melalui sikap dan perilaku sehari-hari.</p></div>
+</div>
+</section>
+
+<section class="page" id="kuis">
+<div class="eyebrow">EVALUASI PEMBELAJARAN</div>
+<h1 class="page-title">Kuis Interaktif</h1>
+<p class="page-desc">Uji pengetahuanmu melalui soal acak dari bank soal Paskibraka Learning Center.</p>
+<div class="quiz-banner"><h2>Uji Pengetahuanmu!</h2><p>Setiap peserta mendapatkan satu kesempatan kuis setiap hari. Kerjakan lima soal dengan teliti karena kesempatan digunakan ketika kuis dimulai.</p></div>
+<div class="quiz-rules">
+<div class="rule"><strong>100</strong><span>Total Bank Soal</span></div>
+<div class="rule"><strong>05</strong><span>Soal Per Sesi</span></div>
+<div class="rule"><strong>01</strong><span>Kesempatan Per Hari</span></div>
+</div>
+<div class="quiz-card" id="quizPersiapan">
+<h3>📚 Kuis Paskibraka Learning Center</h3>
+<p>Setiap sesi berisi 5 soal pilihan ganda yang dipilih secara acak dari bank soal.</p>
+<p style="margin-top:8px">Perhatian: kesempatan kuis akan langsung digunakan saat kamu menekan tombol Mulai Kuis, bukan setelah kuis selesai.</p>
+<div id="quizInfo" class="quiz-status">KESEMPATAN BELUM DIPERIKSA</div>
+<div class="quiz-action"><button class="quiz-primary" id="btnMulaiKuis" onclick="mulaiKuisPeserta()">MULAI KUIS →</button></div>
+</div>
+<div id="quizArea" style="display:none">
+<div class="quiz-card">
+<h3 id="quizJudulSesi">Kuis Sesi</h3>
+<p id="quizKeterangan"></p>
+<div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgressBar" style="width:20%"></div></div>
+</div>
+<div id="quizSoal"></div>
+<div class="quiz-navigation">
+<button class="quiz-secondary" id="btnSebelumnya" onclick="soalSebelumnya()">← SEBELUMNYA</button>
+<button class="quiz-primary" id="btnBerikutnya" onclick="soalBerikutnya()">BERIKUTNYA →</button>
+<button class="quiz-primary" id="btnSelesai" onclick="konfirmasiSelesaiKuis()" style="display:none">SELESAIKAN KUIS</button>
+</div>
+</div>
+<div id="quizHasil" style="display:none"></div>
+<div class="panel" style="margin-top:18px">
+<h3>Ketentuan Kuis</h3>
+<p>1. Setiap peserta hanya mendapatkan satu sesi kuis dalam satu hari.</p>
+<p>2. Setiap sesi terdiri dari lima soal pilihan ganda.</p>
+<p>3. Soal dipilih secara acak dari bank soal.</p>
+<p>4. Kesempatan langsung digunakan ketika peserta memulai kuis.</p>
+<p>5. Kuis yang sudah dimulai tidak dapat diulang pada hari yang sama, termasuk setelah keluar atau memuat ulang halaman.</p>
+<p>6. Kesempatan baru tersedia setelah pergantian hari.</p>
+<p>7. Hasil pengerjaan disimpan dalam sistem.</p>
+</div>
+</section>
+
+<section class="page" id="simulasi">
+<div class="eyebrow">EVALUASI KOMPETENSI</div>
+<h1 class="page-title">Simulasi CAT</h1>
+<p class="page-desc">Persiapan menghadapi latihan soal berbasis komputer dengan sistem waktu dan penilaian otomatis.</p>
+<div class="grid">
+<div class="card"><div class="card-body"><h3>🇮🇩 Simulasi TWK</h3><p>Latihan Tes Wawasan Kebangsaan dengan materi Pancasila, UUD 1945, NKRI, dan kebangsaan.</p><button class="card-link" onclick="alert('Fitur simulasi TWK akan dibuat pada tahap berikutnya.')">SEGERA HADIR</button></div></div>
+<div class="card"><div class="card-body"><h3>🧠 Simulasi TIU</h3><p>Latihan Tes Intelegensia Umum dengan materi kemampuan verbal, numerik, dan logika.</p><button class="card-link" onclick="alert('Fitur simulasi TIU akan dibuat pada tahap berikutnya.')">SEGERA HADIR</button></div></div>
+</div>
+<div class="panel" style="margin-top:18px">
+<h3>Rencana Simulasi</h3>
+<p>• TWK: 20 soal.</p><p>• TIU: 20 soal.</p><p>• Menggunakan sistem waktu pengerjaan.</p><p>• Hasil dan nilai tersimpan dalam riwayat peserta.</p>
+</div>
+</section>
+
+<section class="page" id="hasil">
+<div class="eyebrow">REKAM JEJAK PEMBELAJARAN</div>
+<h1 class="page-title">Hasil Belajar</h1>
+<p class="page-desc">Lihat perkembangan, nilai, dan riwayat kuis yang telah kamu kerjakan.</p>
+<div class="panel">
+<h3>Ringkasan Hasil Belajar</h3>
+<div id="ringkasanHasil" class="history-summary">
+<div class="history-stat"><strong>-</strong><span>Total Kuis Selesai</span></div>
+<div class="history-stat"><strong>-</strong><span>Rata-rata Nilai</span></div>
+<div class="history-stat"><strong>-</strong><span>Nilai Tertinggi</span></div>
+</div>
+<button class="quiz-secondary" onclick="muatHasilBelajar()">↻ PERBARUI HASIL BELAJAR</button>
+</div>
+<div class="panel"><h3>Riwayat Kuis</h3><div id="daftarRiwayat"><div class="empty-history">Memuat riwayat kuis...</div></div></div>
+</section>
+
+<section class="page" id="profil">
+<div class="eyebrow">INFORMASI AKUN</div>
+<h1 class="page-title">Profil Peserta</h1>
+<p class="page-desc">Informasi identitas akun peserta Paskibraka Learning Center.</p>
+<div class="profile-card">
+<div class="profile-avatar" id="avatarProfil">P</div>
+<div><h2 id="profilNama">Peserta</h2><p id="profilID">ID Peserta</p></div>
+</div>
+<div class="panel">
+<h3>Data Peserta</h3>
+<table class="data-table">
+<tr><td>Nama Lengkap</td><td id="dataNama">-</td></tr>
+<tr><td>ID Peserta</td><td id="dataID">-</td></tr>
+<tr><td>Nomor HP</td><td id="dataHP">-</td></tr>
+<tr><td>Asal Sekolah</td><td id="dataSekolah">-</td></tr>
+<tr><td>Status Akun</td><td id="dataStatus">-</td></tr>
+</table>
+</div>
+</section>
+
+<div class="footer">© PPI Kabupaten Hulu Sungai Utara — Paskibraka Learning Center</div>
+</div>
+</main>
+</div>
+
+<script>
+/* PENGATURAN FOTO */
+const FOTO_PLS={
+beranda:"images/PASKIBRAKA.jpg",
+mengenal:"images/PASKIBRAKA1.jpg",
+sejarah:"images/PASKIBRAKA2.jpg",
+materi:"images/PASKIBRAKA3.jpg",
+kepemimpinan:"images/PASKIBRAKA3.jpg"
+};
+document.querySelector(".hero").style.backgroundImage=
+`linear-gradient(90deg,rgba(10,23,44,.96),rgba(10,23,44,.68)),url("${FOTO_PLS.beranda}")`;
+document.getElementById("fotoMengenal").src=FOTO_PLS.mengenal;
+document.getElementById("fotoSejarah").src=FOTO_PLS.sejarah;
+document.getElementById("fotoMateri").src=FOTO_PLS.materi;
+
+/* NAVIGASI */
+function bukaHalaman(nama,tombol){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+const tujuan=document.getElementById(nama);
+if(tujuan)tujuan.classList.add("active");
+document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+if(tombol)tombol.classList.add("active");
+else{
+const btn=[...document.querySelectorAll(".menu button")].find(b=>b.getAttribute("onclick")?.includes(`'${nama}'`));
+if(btn)btn.classList.add("active");
+}
+document.getElementById("sidebar").classList.remove("show");
+window.scrollTo({top:0,behavior:"smooth"});
+if(nama==="hasil")muatHasilBelajar();
+if(nama==="mengenal")inisialisasiMengenal();
+}
+function toggleSidebar(){document.getElementById("sidebar").classList.toggle("show")}
+
+/* PROFIL PESERTA */
+function muatProfilPeserta(){
+const data=sessionStorage.getItem("plsPeserta");
+if(!data){
+alert("Sesi login tidak ditemukan. Silakan login kembali.");
+window.location.href="akses-peserta.html";
+return;
+}
+let peserta;
+try{peserta=JSON.parse(data)}
+catch(error){
+alert("Data peserta tidak valid. Silakan login kembali.");
+sessionStorage.removeItem("plsPeserta");
+sessionStorage.removeItem("plsToken");
+window.location.href="akses-peserta.html";
+return;
+}
+const nama=peserta.nama||"Peserta";
+const id=peserta.id||"-";
+const hp=peserta.hp||"-";
+const sekolah=peserta.sekolah||"-";
+const status=peserta.status||"-";
+const inisial=nama.trim().charAt(0).toUpperCase()||"P";
+document.getElementById("namaTop").textContent=nama;
+document.getElementById("avatarTop").textContent=inisial;
+document.getElementById("profilNama").textContent=nama;
+document.getElementById("profilID").textContent=id;
+document.getElementById("avatarProfil").textContent=inisial;
+document.getElementById("dataNama").textContent=nama;
+document.getElementById("dataID").textContent=id;
+document.getElementById("dataHP").textContent=hp;
+document.getElementById("dataSekolah").textContent=sekolah;
+document.getElementById("dataStatus").textContent=status;
+}
+function keluar(){
+if(!confirm("Apakah kamu yakin ingin keluar dari akun?"))return;
+sessionStorage.removeItem("plsPeserta");
+sessionStorage.removeItem("plsToken");
+window.location.href="akses-peserta.html";
+}
+
+/* MODUL MENGENAL PASKIBRAKA */
+const materiMengenal=[
+{
+judul:"Apa Itu Paskibraka?",
+ikon:"📖",
+label:"MATERI 1 DARI 5",
+paragraf:[
+"Paskibraka merupakan singkatan dari Pasukan Pengibar Bendera Pusaka. Paskibraka adalah putra-putri terpilih yang mendapatkan pembinaan untuk melaksanakan tugas pengibaran dan penurunan duplikat Bendera Pusaka dalam upacara peringatan Hari Kemerdekaan Republik Indonesia sesuai ketentuan yang berlaku.",
+"Paskibraka bukan hanya tentang kemampuan baris-berbaris atau berdiri tegap dalam sebuah upacara. Paskibraka juga merupakan wadah pembinaan generasi muda agar memiliki karakter, disiplin, tanggung jawab, serta semangat kebangsaan."
+],
+subjudul:"Memahami istilah Paskibraka",
+poin:[
+"Pasukan: sekelompok orang yang tergabung dalam satu kesatuan dan melaksanakan tugas bersama.",
+"Pengibar: pihak yang mendapat tugas melaksanakan pengibaran bendera.",
+"Bendera Pusaka: Sang Merah Putih yang memiliki kedudukan historis dalam perjalanan kemerdekaan Indonesia."
+],
+highlight:"Menjadi Paskibraka berarti menerima amanah untuk menjalankan tugas dengan penuh tanggung jawab dan menghormati simbol negara."
+},
+{
+judul:"Tujuan dan Fungsi Paskibraka",
+ikon:"🎯",
+label:"MATERI 2 DARI 5",
+paragraf:[
+"Paskibraka memiliki peran penting dalam pelaksanaan upacara kenegaraan sekaligus menjadi bagian dari pembinaan generasi muda. Melalui proses pembinaan, peserta dilatih untuk mengembangkan sikap dan kemampuan yang berguna dalam kehidupan sehari-hari.",
+"Pembinaan Paskibraka tidak hanya berorientasi pada keberhasilan pelaksanaan upacara. Proses tersebut juga menanamkan nilai-nilai kebangsaan, kedisiplinan, kepemimpinan, dan kepedulian terhadap sesama."
+],
+subjudul:"Tujuan pembinaan",
+poin:[
+"Membentuk generasi muda yang berkarakter dan berintegritas.",
+"Menumbuhkan rasa cinta tanah air dan semangat persatuan.",
+"Mengembangkan kedisiplinan dan rasa tanggung jawab.",
+"Melatih kepemimpinan serta kemampuan bekerja dalam tim.",
+"Mendorong peserta menjadi teladan positif di lingkungannya."
+],
+highlight:"Keberhasilan pembinaan tidak hanya terlihat dari penampilan saat upacara, tetapi juga dari perubahan sikap dan perilaku peserta."
+},
+{
+judul:"Tugas dan Tanggung Jawab Paskibraka",
+ikon:"🇮🇩",
+label:"MATERI 3 DARI 5",
+paragraf:[
+"Tugas utama Paskibraka dalam kegiatan peringatan kemerdekaan adalah melaksanakan pengibaran dan penurunan duplikat Bendera Pusaka dalam upacara sesuai dengan penugasan dan ketentuan yang berlaku.",
+"Pelaksanaan tugas tersebut memerlukan persiapan yang matang, koordinasi, ketepatan gerakan, dan kerja sama seluruh unsur yang terlibat."
+],
+subjudul:"Tanggung jawab seorang Paskibraka",
+poin:[
+"Melaksanakan tugas sesuai arahan dan ketentuan pelaksanaan upacara.",
+"Menjaga sikap, perilaku, dan kedisiplinan selama menjalankan tugas.",
+"Menjaga kekompakan dan koordinasi dengan anggota pasukan.",
+"Menghormati bendera dan seluruh rangkaian upacara.",
+"Menjaga kondisi fisik dan kesiapan diri selama pembinaan."
+],
+highlight:"Dalam sebuah pasukan, keberhasilan tidak ditentukan oleh satu orang saja. Setiap anggota memiliki peran yang saling berkaitan."
+},
+{
+judul:"Nilai dan Karakter Paskibraka",
+ikon:"⭐",
+label:"MATERI 4 DARI 5",
+paragraf:[
+"Seorang Paskibraka diharapkan mampu menerapkan nilai-nilai positif dalam kehidupan sehari-hari. Nilai tersebut dibentuk melalui proses pembinaan, latihan, kebersamaan, dan pengalaman menjalankan tanggung jawab.",
+"Karakter yang baik tidak hanya ditunjukkan ketika mengenakan seragam. Karakter harus terlihat dalam sikap sehari-hari, baik di rumah, sekolah, maupun masyarakat."
+],
+subjudul:"Nilai utama yang perlu dikembangkan",
+poin:[
+"Disiplin: menaati aturan dan menghargai waktu.",
+"Integritas: jujur serta konsisten antara perkataan dan tindakan.",
+"Tanggung jawab: menyelesaikan tugas dengan sungguh-sungguh.",
+"Kerja sama: mengutamakan tujuan bersama dan menghargai anggota lain.",
+"Nasionalisme: mencintai tanah air dan menghormati simbol negara.",
+"Kepemimpinan: mampu memberi contoh dan mengambil keputusan secara bertanggung jawab."
+],
+highlight:"Paskibraka yang baik bukan hanya terlihat hebat saat bertugas, tetapi juga mampu menunjukkan keteladanan dalam kehidupan sehari-hari."
+},
+{
+judul:"Peran Setelah Menjadi Paskibraka",
+ikon:"🤝",
+label:"MATERI 5 DARI 5",
+paragraf:[
+"Pengalaman menjadi Paskibraka dapat menjadi bekal untuk terus berkembang setelah masa penugasan selesai. Nilai-nilai yang diperoleh selama pembinaan diharapkan tetap diterapkan dalam kehidupan bermasyarakat.",
+"Alumni Paskibraka dapat berkontribusi melalui kegiatan sosial, pendidikan, organisasi, kepemudaan, dan berbagai kegiatan positif lainnya."
+],
+subjudul:"Bentuk kontribusi yang dapat dilakukan",
+poin:[
+"Menjadi teladan dalam kedisiplinan dan tanggung jawab.",
+"Berpartisipasi dalam kegiatan sosial dan kemasyarakatan.",
+"Mendukung pembinaan generasi muda dan calon Paskibraka berikutnya.",
+"Mengembangkan kemampuan kepemimpinan dan organisasi.",
+"Menjaga persaudaraan serta semangat persatuan."
+],
+highlight:"Tugas boleh berakhir, tetapi semangat pengabdian, persaudaraan, dan keteladanan harus terus hidup."
+}
+];
+
+let materiAktif=0;
+let materiSelesai=[];
+let sudahInisialisasiMengenal=false;
+
+function kunciProgresMengenal(){
+let peserta={};
+try{peserta=JSON.parse(sessionStorage.getItem("plsPeserta")||"{}")}catch(e){}
+return "plsMateriMengenal_"+(peserta.id||peserta.hp||"peserta");
+}
+
+function muatProgresMengenal(){
+try{
+const tersimpan=JSON.parse(localStorage.getItem(kunciProgresMengenal())||"[]");
+materiSelesai=Array.isArray(tersimpan)?tersimpan:[];
+}catch(e){materiSelesai=[]}
+}
+
+function simpanProgresMengenal(){
+try{localStorage.setItem(kunciProgresMengenal(),JSON.stringify(materiSelesai))}
+catch(e){console.warn("Progres belajar tidak dapat disimpan.",e)}
+}
+
+function inisialisasiMengenal(){
+if(!sudahInisialisasiMengenal){
+muatProgresMengenal();
+sudahInisialisasiMengenal=true;
+}
+tampilkanMateri(materiAktif);
+perbaruiProgresMengenal();
+}
+
+function tampilkanMateri(index){
+if(index<0||index>=materiMengenal.length)return;
+materiAktif=index;
+const m=materiMengenal[index];
+let html=`
+<div class="article-label">${m.label}</div>
+<h2>${m.ikon} ${m.judul}</h2>
+`;
+m.paragraf.forEach(p=>html+=`<p>${p}</p>`);
+html+=`<h3>${m.subjudul}</h3><ul>`;
+m.poin.forEach(p=>html+=`<li>${p}</li>`);
+html+=`</ul><div class="learn-highlight"><strong>💡 POIN PENTING</strong><p>${m.highlight}</p></div>`;
+document.getElementById("learnArticle").innerHTML=html;
+
+document.querySelectorAll(".learn-topic").forEach((btn,i)=>{
+btn.classList.toggle("active",i===index);
+btn.classList.toggle("done",materiSelesai.includes(i));
+const check=btn.querySelector(".topic-check");
+if(check)check.textContent=materiSelesai.includes(i)?"✓":"";
+});
+
+document.getElementById("learnPrev").disabled=index===0;
+document.getElementById("learnPrev").style.opacity=index===0?".45":"1";
+document.getElementById("learnNext").textContent=index===materiMengenal.length-1?"LANJUT KE TAHAPAN SELEKSI ↓":"MATERI BERIKUTNYA →";
+
+const tombolSelesai=document.getElementById("learnComplete");
+if(materiSelesai.includes(index)){
+tombolSelesai.textContent="✓ MATERI SUDAH DIPELAJARI";
+tombolSelesai.disabled=true;
+}else{
+tombolSelesai.textContent="✓ TANDAI MATERI SELESAI";
+tombolSelesai.disabled=false;
+}
+}
+
+function bukaMateri(index){
+tampilkanMateri(index);
+document.getElementById("learnArticle").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function tandaiMateriSelesai(){
+if(!materiSelesai.includes(materiAktif)){
+materiSelesai.push(materiAktif);
+simpanProgresMengenal();
+perbaruiProgresMengenal();
+tampilkanMateri(materiAktif);
+}
+}
+
+function perbaruiProgresMengenal(){
+const jumlah=materiSelesai.length;
+document.getElementById("learnProgressText").textContent=jumlah+" dari 5 materi selesai";
+document.getElementById("learnProgressFill").style.width=(jumlah/5*100)+"%";
+document.querySelectorAll(".learn-topic").forEach((btn,i)=>{
+btn.classList.toggle("done",materiSelesai.includes(i));
+const check=btn.querySelector(".topic-check");
+if(check)check.textContent=materiSelesai.includes(i)?"✓":"";
+});
+}
+
+function materiSebelumnya(){
+if(materiAktif>0)tampilkanMateri(materiAktif-1);
+}
+
+function materiBerikutnya(){
+if(materiAktif<materiMengenal.length-1){
+tampilkanMateri(materiAktif+1);
+}else{
+document.querySelector(".selection-banner").scrollIntoView({behavior:"smooth",block:"start"});
+}
+}
+
+/* INTERAKSI TAHAPAN SELEKSI */
+function toggleTahapan(tombol){
+const item=tombol.closest(".selection-step");
+const sedangTerbuka=item.classList.contains("open");
+
+/* Tutup tahapan lain agar tampilan tetap rapi */
+document.querySelectorAll(".selection-step").forEach(step=>{
+step.classList.remove("open");
+});
+
+if(!sedangTerbuka){
+item.classList.add("open");
+}
+}
+
+/* ==========================================
+   KONFIGURASI KUIS HARIAN
+========================================== */
+const URL_APPS_SCRIPT="https://script.google.com/macros/s/AKfycbxhtiV4CyeBqeAYPfNJb8V7RVLEe1AX1ozQ8jEOHzWi9872LypITOopRUVp-x3k-PJnLg/exec";
+let kuisAktif=null;
+let nomorSoalAktif=0;
+let jawabanPeserta={};
+let sedangMengirimKuis=false;
+let sedangMemuatHasil=false;
+
+async function kirimKuis(data){
+const response=await fetch(URL_APPS_SCRIPT,{method:"POST",body:new URLSearchParams(data)});
+if(!response.ok)throw new Error("Koneksi ke server gagal.");
+return await response.json();
+}
+
+function escapeKuis(teks){
+return String(teks??"").replace(/[&<>"']/g,h=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[h]));
+}
+
+function tandaiKesempatanTerpakai(pesan){
+const tombol=document.getElementById("btnMulaiKuis");
+const info=document.getElementById("quizInfo");
+tombol.disabled=true;
+tombol.textContent="KESEMPATAN SUDAH DIGUNAKAN";
+info.textContent=pesan||"Kesempatan kuis hari ini sudah digunakan. Silakan kembali besok.";
+info.classList.add("used");
+info.classList.remove("ready");
+}
+
+async function mulaiKuisPeserta(){
+const token=sessionStorage.getItem("plsToken");
+if(!token){
+alert("Sesi login tidak ditemukan. Silakan login kembali.");
+window.location.href="akses-peserta.html";
+return;
+}
+if(kuisAktif||sedangMengirimKuis)return;
+const tombol=document.getElementById("btnMulaiKuis");
+const info=document.getElementById("quizInfo");
+tombol.disabled=true;
+tombol.textContent="MENYIAPKAN SOAL...";
+info.textContent="Menghubungi server dan memeriksa kesempatan kuis...";
+try{
+const hasil=await kirimKuis({action:"mulaiKuis",token:token});
+if(!hasil.success){
+tandaiKesempatanTerpakai(hasil.message||"Kesempatan kuis hari ini tidak tersedia. Silakan kembali besok.");
+return;
+}
+if(!Array.isArray(hasil.soal)||hasil.soal.length!==5)throw new Error("Data soal tidak lengkap. Pastikan bank soal berisi soal yang tersedia.");
+kuisAktif=hasil;
+nomorSoalAktif=0;
+jawabanPeserta={};
+document.getElementById("quizPersiapan").style.display="none";
+document.getElementById("quizHasil").style.display="none";
+document.getElementById("quizArea").style.display="block";
+document.getElementById("quizJudulSesi").textContent="Kuis Sesi Ke-"+(hasil.sesiKe||1);
+document.getElementById("quizKeterangan").textContent="Tersedia "+hasil.jumlahSoal+" soal. Ini adalah satu-satunya kesempatan kuis kamu hari ini.";
+tampilkanSoalKuis();
+}catch(error){
+console.error(error);
+alert("Tidak dapat mengambil soal. Periksa koneksi internet dan Apps Script.");
+tombol.disabled=false;
+tombol.textContent="COBA LAGI";
+info.textContent="Kuis belum dapat dimulai. Silakan coba kembali.";
+}
+}
+
+function tampilkanSoalKuis(){
+if(!kuisAktif||!Array.isArray(kuisAktif.soal))return;
+const daftarSoal=kuisAktif.soal;
+const soal=daftarSoal[nomorSoalAktif];
+if(!soal)return;
+const pilihan=soal.pilihan||{};
+const huruf=["A","B","C","D","E"];
+const daftarPilihan=huruf.filter(o=>Object.prototype.hasOwnProperty.call(pilihan,o)&&pilihan[o]!=="");
+let html=`<div class="quiz-question"><div class="quiz-number">SOAL ${nomorSoalAktif+1} DARI ${daftarSoal.length}</div><h3>${escapeKuis(soal.pertanyaan)}</h3>`;
+daftarPilihan.forEach(opsi=>{
+const nilai=pilihan[opsi]??"";
+const terpilih=jawabanPeserta[soal.id]===opsi;
+html+=`<label class="quiz-option"><input type="radio" name="jawabanKuis" value="${opsi}" data-soal-id="${escapeKuis(soal.id)}" ${terpilih?"checked":""}><span><strong>${opsi}.</strong> ${escapeKuis(nilai)}</span></label>`;
+});
+html+="</div>";
+const areaSoal=document.getElementById("quizSoal");
+areaSoal.innerHTML=html;
+areaSoal.querySelectorAll('input[name="jawabanKuis"]').forEach(input=>{
+input.addEventListener("change",function(){simpanJawabanKuis(this.dataset.soalId,this.value)});
+});
+document.getElementById("quizProgressBar").style.width=((nomorSoalAktif+1)/daftarSoal.length*100)+"%";
+document.getElementById("btnSebelumnya").style.visibility=nomorSoalAktif===0?"hidden":"visible";
+document.getElementById("btnBerikutnya").style.display=nomorSoalAktif===daftarSoal.length-1?"none":"inline-block";
+document.getElementById("btnSelesai").style.display=nomorSoalAktif===daftarSoal.length-1?"inline-block":"none";
+}
+
+function simpanJawabanKuis(idSoal,jawaban){
+if(!idSoal||!jawaban)return;
+jawabanPeserta[idSoal]=jawaban;
+}
+function soalSebelumnya(){
+if(nomorSoalAktif>0){nomorSoalAktif--;tampilkanSoalKuis()}
+}
+function soalBerikutnya(){
+if(kuisAktif&&nomorSoalAktif<kuisAktif.soal.length-1){nomorSoalAktif++;tampilkanSoalKuis()}
+}
+
+function konfirmasiSelesaiKuis(){
+if(!kuisAktif)return;
+const jumlahSoal=kuisAktif.soal.length;
+const jumlahJawaban=Object.keys(jawabanPeserta).length;
+if(jumlahJawaban<jumlahSoal){
+const belum=kuisAktif.soal.filter(s=>!jawabanPeserta[s.id]).map(s=>kuisAktif.soal.indexOf(s)+1);
+alert("Masih ada soal yang belum dijawab, yaitu nomor: "+belum.join(", ")+". Silakan periksa kembali.");
+return;
+}
+if(confirm("Apakah kamu yakin ingin menyelesaikan kuis ini? Jawaban tidak dapat diubah setelah dikirim."))selesaikanKuisPeserta();
+}
+
+async function selesaikanKuisPeserta(){
+if(sedangMengirimKuis||!kuisAktif)return;
+sedangMengirimKuis=true;
+const tombol=document.getElementById("btnSelesai");
+tombol.disabled=true;
+tombol.textContent="MEMERIKSA JAWABAN...";
+try{
+const hasil=await kirimKuis({
+action:"selesaiKuis",
+token:sessionStorage.getItem("plsToken"),
+idSesi:kuisAktif.idSesi,
+jawaban:JSON.stringify(jawabanPeserta)
+});
+if(!hasil.success){
+alert(hasil.message||"Gagal menyimpan hasil kuis.");
+tombol.disabled=false;
+tombol.textContent="SELESAIKAN KUIS";
+sedangMengirimKuis=false;
+return;
+}
+document.getElementById("quizArea").style.display="none";
+tampilkanHasilKuis(hasil);
+}catch(error){
+console.error(error);
+alert("Koneksi bermasalah. Hasil kuis belum dapat ditampilkan.");
+tombol.disabled=false;
+tombol.textContent="COBA KEMBALI";
+sedangMengirimKuis=false;
+}
+}
+
+function tampilkanHasilKuis(hasil){
+const area=document.getElementById("quizHasil");
+const daftar=Array.isArray(hasil.hasil)?hasil.hasil:[];
+const nilai=hasil.nilai??0;
+const benar=hasil.benar??0;
+const salah=hasil.salah??0;
+let html=`<div class="quiz-result"><div class="quiz-score">HASIL KUIS<strong>${escapeKuis(nilai)}</strong><span>Nilai Akhir</span><p style="color:#d0d8e5;margin-top:12px">Benar: ${escapeKuis(benar)} &nbsp; | &nbsp; Salah: ${escapeKuis(salah)}</p></div><h3 style="color:var(--navy);margin-bottom:15px">Pembahasan Jawaban</h3>`;
+daftar.forEach((item,index)=>{
+const tepat=item.benar===true||item.benar==="true";
+html+=`<div class="quiz-review"><h4>${escapeKuis(item.nomor||index+1)}. ${escapeKuis(item.pertanyaan)}</h4><p class="${tepat?"quiz-correct":"quiz-wrong"}">${tepat?"✓ JAWABAN BENAR":"✗ JAWABAN SALAH"}</p><p>Jawaban kamu: <strong>${escapeKuis(item.jawabanPeserta||"Tidak ada")}</strong></p><p>Kunci jawaban: <strong>${escapeKuis(item.kunciJawaban)}</strong></p><p>Pembahasan: ${escapeKuis(item.pembahasan||"Belum tersedia.")}</p></div>`;
+});
+if(daftar.length===0)html+=`<p class="empty-history">Nilai berhasil disimpan. Pembahasan soal belum tersedia dari server.</p>`;
+html+=`<div class="quiz-action"><button class="quiz-primary" onclick="kembaliKeMenuKuis()">KEMBALI KE MENU KUIS</button></div></div>`;
+area.innerHTML=html;
+area.style.display="block";
+sedangMengirimKuis=false;
+tandaiKesempatanTerpakai("Kuis hari ini sudah selesai. Kesempatan berikutnya tersedia besok.");
+muatHasilBelajar();
+}
+
+function kembaliKeMenuKuis(){
+document.getElementById("quizHasil").style.display="none";
+document.getElementById("quizPersiapan").style.display="block";
+document.getElementById("quizArea").style.display="none";
+tandaiKesempatanTerpakai("Kesempatan kuis hari ini sudah digunakan. Silakan kembali besok.");
+kuisAktif=null;
+jawabanPeserta={};
+nomorSoalAktif=0;
+sedangMengirimKuis=false;
+}
+
+/* HASIL BELAJAR */
+function ambilDaftarRiwayat(data){
+if(Array.isArray(data))return data;
+if(!data||typeof data!=="object")return [];
+if(Array.isArray(data.riwayat))return data.riwayat;
+if(Array.isArray(data.hasil))return data.hasil;
+if(Array.isArray(data.data))return data.data;
+if(Array.isArray(data.daftarRiwayat))return data.daftarRiwayat;
+return [];
+}
+function ambilNilaiRiwayat(item){
+const nilai=Number(item.nilai??item.skor??item.score??0);
+return Number.isFinite(nilai)?nilai:0;
+}
+function tampilkanRiwayatBelajar(data){
+const area=document.getElementById("daftarRiwayat");
+const ringkasan=document.getElementById("ringkasanHasil");
+const daftar=ambilDaftarRiwayat(data);
+const selesai=daftar.filter(item=>String(item.status||"SELESAI").toUpperCase()==="SELESAI");
+if(selesai.length===0){
+ringkasan.innerHTML=`<div class="history-stat"><strong>0</strong><span>Total Kuis Selesai</span></div><div class="history-stat"><strong>0</strong><span>Rata-rata Nilai</span></div><div class="history-stat"><strong>0</strong><span>Nilai Tertinggi</span></div>`;
+area.innerHTML=`<div class="empty-history">Belum ada riwayat kuis yang selesai. Hasil kuis akan muncul di halaman ini setelah peserta menyelesaikan kuis.</div>`;
+return;
+}
+const nilaiList=selesai.map(ambilNilaiRiwayat);
+const total=nilaiList.reduce((a,b)=>a+b,0);
+const rata=total/nilaiList.length;
+const tertinggi=Math.max(...nilaiList);
+ringkasan.innerHTML=`<div class="history-stat"><strong>${selesai.length}</strong><span>Total Kuis Selesai</span></div><div class="history-stat"><strong>${rata.toFixed(1)}</strong><span>Rata-rata Nilai</span></div><div class="history-stat"><strong>${tertinggi}</strong><span>Nilai Tertinggi</span></div>`;
+let html=`<div class="history-table-wrap"><table class="history-table"><thead><tr><th>No.</th><th>Tanggal</th><th>Sesi</th><th>Nilai</th><th>Status</th></tr></thead><tbody>`;
+selesai.forEach((item,index)=>{
+const tanggal=item.tanggal||item.waktu||item.tanggalSelesai||item.createdAt||"-";
+const sesi=item.sesiKe||item.sesi||(index+1);
+html+=`<tr><td>${index+1}</td><td>${escapeKuis(tanggal)}</td><td>${escapeKuis(sesi)}</td><td><strong>${escapeKuis(ambilNilaiRiwayat(item))}</strong></td><td class="status-selesai">SELESAI</td></tr>`;
+});
+html+="</tbody></table></div>";
+area.innerHTML=html;
+}
+
+async function muatHasilBelajar(){
+if(sedangMemuatHasil)return;
+const token=sessionStorage.getItem("plsToken");
+if(!token)return;
+sedangMemuatHasil=true;
+const area=document.getElementById("daftarRiwayat");
+if(area)area.innerHTML=`<div class="empty-history">Mengambil data hasil belajar...</div>`;
+try{
+const hasil=await kirimKuis({action:"hasilBelajar",token:token});
+if(!hasil.success){
+if(area)area.innerHTML=`<div class="empty-history">${escapeKuis(hasil.message||"Riwayat belajar belum dapat dimuat.")}</div>`;
+return;
+}
+tampilkanRiwayatBelajar(hasil);
+}catch(error){
+console.error("Gagal memuat hasil belajar:",error);
+if(area)area.innerHTML=`<div class="empty-history">Tidak dapat terhubung ke server. Silakan tekan tombol perbarui.</div>`;
+}finally{
+sedangMemuatHasil=false;
+}
+}
+
+/* JALANKAN DASHBOARD */
+muatProfilPeserta();
+</script>
+</body>
+</html>

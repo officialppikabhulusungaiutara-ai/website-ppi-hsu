@@ -1,0 +1,869 @@
+/* =====================================
+   LOBB SHANKARA 2027
+   MODERN PRESTIGE DESIGN
+===================================== */
+
+.lobb-page {
+    background: #071321;
+    color: #f5f2eb;
+    overflow-x: hidden;
+}
+
+.lobb-page * {
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+.lobb-header {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #081727;
+    border-bottom: 1px solid rgba(198, 166, 106, .25);
+}
+
+.lobb-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.lobb-brand img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.lobb-back {
+    color: #d8bd83;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: .3s;
+}
+
+.lobb-back:hover {
+    color: #fff;
+}
+
+/* HERO */
+
+.lobb-hero {
+    position: relative;
+    min-height: 590px;
+    padding: 110px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(5, 16, 29, .86), rgba(5, 16, 29, .96)),
+        url("images/GARUDAFEST2.JPG") center/cover no-repeat;
+}
+
+.lobb-hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border: 1px solid rgba(198, 166, 106, .12);
+    border-radius: 50%;
+    top: -250px;
+    right: -100px;
+    animation: lobbRotate 25s linear infinite;
+}
+
+.lobb-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    animation: lobbFadeUp 1s ease both;
+}
+
+.lobb-eyebrow {
+    color: #d5b77d;
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.lobb-hero h1 {
+    margin: 25px 0 5px;
+    color: #fff;
+    font-size: clamp(65px, 10vw, 115px);
+    font-weight: 900;
+    line-height: .95;
+    letter-spacing: -4px;
+}
+
+.lobb-hero h1 span {
+    display: block;
+    color: #d5b77d;
+}
+
+.lobb-hero h2 {
+    margin-top: 28px;
+    color: #fff;
+    font-size: 17px;
+    letter-spacing: 5px;
+}
+
+.lobb-gold-line {
+    width: 65px;
+    height: 3px;
+    margin: 25px auto;
+    background: #c6a66a;
+}
+
+.lobb-hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #c4ccd5;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.lobb-hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 35px;
+    padding: 16px 25px;
+    border: 1px solid #c6a66a;
+    color: #d5b77d;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transition: .35s;
+}
+
+.lobb-hero-button:hover {
+    background: #c6a66a;
+    color: #071321;
+    transform: translateY(-4px);
+}
+
+/* POSTER AND INFORMATION */
+
+.lobb-main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 100px 7%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 75px;
+}
+
+.lobb-poster {
+    position: relative;
+    padding: 15px;
+    border: 1px solid rgba(198, 166, 106, .45);
+    background: #0d2033;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, .35);
+}
+
+.lobb-poster-label {
+    display: block;
+    padding: 5px 0 15px;
+    color: #d5b77d;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.lobb-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.lobb-section-label {
+    color: #c6a66a;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.lobb-information h2 {
+    margin: 18px 0;
+    color: #fff;
+    font-size: 37px;
+    line-height: 1.2;
+}
+
+.lobb-information h2 span {
+    color: #d5b77d;
+}
+
+.lobb-information .lobb-gold-line {
+    margin: 20px 0 30px;
+}
+
+.lobb-detail-item {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.lobb-detail-item span {
+    display: block;
+    margin-bottom: 10px;
+    color: #9daab8;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.lobb-detail-item strong {
+    display: block;
+    margin: 5px 0;
+    color: #f0d49a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.lobb-announcement {
+    margin-top: 25px;
+    padding: 20px;
+    border-left: 3px solid #c6a66a;
+    background: rgba(198, 166, 106, .09);
+    color: #e2c993;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.8;
+    letter-spacing: 1px;
+}
+
+/* COUNTDOWN */
+
+.lobb-countdown-section {
+    padding: 90px 7%;
+    text-align: center;
+    background:
+        linear-gradient(rgba(4, 13, 24, .93), rgba(4, 13, 24, .97)),
+        url("images/PPI.jpg") center/cover fixed;
+}
+
+.lobb-countdown-heading > span {
+    color: #d5b77d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.lobb-countdown-heading h2 {
+    margin: 18px 0;
+    color: #fff;
+    font-size: 38px;
+}
+
+.lobb-countdown-heading h2 span {
+    color: #d5b77d;
+}
+
+.lobb-countdown-heading p {
+    color: #b9c3cf;
+    font-size: 14px;
+}
+
+.lobb-countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 45px;
+}
+
+.lobb-time-box {
+    width: 125px;
+    padding: 25px 10px;
+    border: 1px solid rgba(198, 166, 106, .5);
+    background: rgba(255, 255, 255, .035);
+}
+
+.lobb-time-box strong {
+    display: block;
+    color: #e4c98f;
+    font-size: 42px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.lobb-time-box span {
+    display: block;
+    margin-top: 8px;
+    color: #aeb9c5;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.lobb-countdown-note {
+    margin-top: 25px;
+    color: #8795a4;
+    font-size: 11px;
+}
+
+/* INFORMASI LOMBA */
+
+.lobb-extra {
+    padding: 100px 7%;
+    background: #0a1a2b;
+}
+
+.lobb-section-heading {
+    max-width: 700px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.lobb-section-heading > span {
+    color: #c6a66a;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.lobb-section-heading h2 {
+    margin: 15px 0;
+    color: #fff;
+    font-size: 38px;
+}
+
+.lobb-section-heading h2 span {
+    color: #d5b77d;
+}
+
+.lobb-section-heading p {
+    color: #aeb9c5;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.lobb-extra-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.lobb-extra-card {
+    min-height: 220px;
+    padding: 30px 23px;
+    border: 1px solid rgba(198, 166, 106, .2);
+    background: #10243a;
+    transition: .4s;
+}
+
+.lobb-extra-card:hover {
+    transform: translateY(-9px);
+    border-color: #c6a66a;
+    background: #142c45;
+}
+
+.lobb-extra-card > span {
+    color: #c6a66a;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.lobb-extra-card h3 {
+    margin: 22px 0 12px;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.lobb-extra-card p {
+    color: #aeb9c5;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   FORMULIR PENDAFTARAN
+===================================== */
+
+.lobb-registration {
+    position: relative;
+    padding: 105px 7%;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 50% 30%,
+            rgba(198, 166, 106, .08),
+            transparent 45%
+        ),
+        #071321;
+}
+
+.lobb-registration .lobb-section-heading {
+    margin-bottom: 45px;
+}
+
+.lobb-registration-card {
+    position: relative;
+    max-width: 680px;
+    margin: auto;
+    padding: 45px;
+    border: 1px solid rgba(198, 166, 106, .4);
+    background: linear-gradient(
+        145deg,
+        #10243a,
+        #0a192a
+    );
+    box-shadow: 0 25px 70px rgba(0, 0, 0, .3);
+}
+
+.lobb-registration-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #c6a66a,
+        #f0d49a,
+        #c6a66a,
+        transparent
+    );
+}
+
+.lobb-registration-heading {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.lobb-registration-heading > span {
+    color: #d5b77d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.lobb-registration-heading h3 {
+    margin: 13px 0;
+    color: #fff;
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.lobb-registration-heading p {
+    color: #9daab8;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.lobb-form-group {
+    margin-bottom: 23px;
+}
+
+.lobb-form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #ead7ad;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.lobb-form-group input {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 17px;
+    outline: none;
+    border: 1px solid rgba(198, 166, 106, .25);
+    border-radius: 2px;
+    background: #071727;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.lobb-form-group input::placeholder {
+    color: #718094;
+}
+
+.lobb-form-group input:focus {
+    border-color: #d5b77d;
+    background: #0b1d30;
+    box-shadow: 0 0 0 3px rgba(198, 166, 106, .09);
+}
+
+.lobb-form-group input:valid:not(:placeholder-shown) {
+    border-color: rgba(80, 170, 125, .45);
+}
+
+.lobb-submit-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    min-height: 57px;
+    margin-top: 32px;
+    padding: 15px 20px;
+    border: 1px solid #d5b77d;
+    border-radius: 2px;
+    background: linear-gradient(
+        110deg,
+        #c6a66a,
+        #e5cc96
+    );
+    color: #071321;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .35s;
+}
+
+.lobb-submit-button:hover {
+    background: #f0d9a7;
+    box-shadow: 0 10px 30px rgba(198, 166, 106, .2);
+    transform: translateY(-3px);
+}
+
+.lobb-submit-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.lobb-submit-button span {
+    font-size: 18px;
+}
+
+.lobb-form-note {
+    margin-top: 20px;
+    color: #8494a5;
+    font-size: 11px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+#lobbFormMessage {
+    margin-top: 20px;
+    padding: 12px 15px;
+    border-radius: 2px;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* FAQ */
+
+.lobb-faq {
+    padding: 100px 7%;
+    background: #071321;
+}
+
+.lobb-faq-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.lobb-faq-item {
+    margin-bottom: 13px;
+    border: 1px solid rgba(198, 166, 106, .25);
+    background: #0d2033;
+}
+
+.lobb-faq-item summary {
+    position: relative;
+    padding: 23px 55px 23px 25px;
+    color: #f2e4c5;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    list-style: none;
+}
+
+.lobb-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.lobb-faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 25px;
+    color: #d5b77d;
+    font-size: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lobb-faq-item[open] summary::after {
+    content: "−";
+}
+
+.lobb-faq-item p {
+    padding: 0 25px 23px;
+    color: #aeb9c5;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* CLOSING */
+
+.lobb-closing {
+    padding: 95px 7%;
+    text-align: center;
+    background:
+        linear-gradient(rgba(5, 16, 29, .94), rgba(5, 16, 29, .96)),
+        url("images/PPI.jpg") center/cover no-repeat;
+}
+
+.lobb-closing > span {
+    color: #d5b77d;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.lobb-closing h2 {
+    margin: 25px 0 15px;
+    color: #fff;
+    font-size: clamp(28px, 5vw, 48px);
+    line-height: 1.3;
+}
+
+.lobb-closing h2 span {
+    display: block;
+    color: #d5b77d;
+}
+
+.lobb-closing p {
+    color: #b9c3cf;
+    font-size: 14px;
+}
+
+.lobb-closing a {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 25px;
+    border: 1px solid #c6a66a;
+    color: #d5b77d;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.lobb-closing a:hover {
+    background: #c6a66a;
+    color: #071321;
+}
+
+/* FOOTER */
+
+.lobb-footer {
+    padding: 25px 7%;
+    text-align: center;
+    border-top: 1px solid rgba(198, 166, 106, .2);
+    background: #050e19;
+}
+
+.lobb-footer p {
+    color: #8492a1;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+}
+
+/* ANIMATIONS */
+
+@keyframes lobbFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lobbRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.lobb-page .reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.lobb-page .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =====================================
+   RESPONSIVE TABLET
+===================================== */
+
+@media (max-width: 900px) {
+    .lobb-main {
+        gap: 40px;
+        padding: 75px 5%;
+    }
+
+    .lobb-extra-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lobb-registration {
+        padding: 85px 5%;
+    }
+}
+
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
+
+@media (max-width: 650px) {
+    .lobb-header {
+        min-height: 70px;
+        padding: 12px 5%;
+    }
+
+    .lobb-brand img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .lobb-brand {
+        font-size: 12px;
+    }
+
+    .lobb-back {
+        font-size: 8px;
+        letter-spacing: .7px;
+    }
+
+    .lobb-hero {
+        min-height: 540px;
+        padding: 90px 6%;
+    }
+
+    .lobb-hero h1 {
+        font-size: 65px;
+        letter-spacing: -2px;
+    }
+
+    .lobb-hero h2 {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    .lobb-hero p {
+        font-size: 13px;
+    }
+
+    .lobb-main {
+        grid-template-columns: 1fr;
+        padding: 65px 6%;
+        gap: 45px;
+    }
+
+    .lobb-information h2 {
+        font-size: 30px;
+    }
+
+    .lobb-countdown-section,
+    .lobb-extra,
+    .lobb-faq {
+        padding: 70px 6%;
+    }
+
+    .lobb-countdown-heading h2,
+    .lobb-section-heading h2 {
+        font-size: 29px;
+    }
+
+    .lobb-time-box {
+        width: calc(50% - 12px);
+    }
+
+    .lobb-time-box strong {
+        font-size: 35px;
+    }
+
+    .lobb-extra-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lobb-extra-card {
+        min-height: auto;
+    }
+
+    .lobb-faq-item summary {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .lobb-registration {
+        padding: 70px 6%;
+    }
+
+    .lobb-registration-card {
+        padding: 30px 20px;
+    }
+
+    .lobb-registration-heading h3 {
+        font-size: 21px;
+    }
+
+    .lobb-form-group input {
+        min-height: 52px;
+        font-size: 13px;
+    }
+
+    .lobb-submit-button {
+        min-height: 55px;
+        font-size: 10px;
+    }
+
+    .lobb-closing {
+        padding: 75px 6%;
+    }
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .lobb-page *,
+    .lobb-page *::before,
+    .lobb-page *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

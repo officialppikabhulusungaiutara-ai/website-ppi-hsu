@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081426">
+<title>PASKIBRAKA LEARNING SYSTEM | PPI HSU</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #081426;
+    color: #f5f5f5;
+    min-height: 100vh;
+}
+
+header {
+    padding: 22px 7%;
+    border-bottom: 1px solid #26364d;
+    background: #0d1c32;
+}
+
+.brand {
+    color: #d9b66d;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+
+header h1 {
+    font-size: 22px;
+    margin-top: 8px;
+}
+
+header p {
+    color: #aab6c8;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.container {
+    width: 92%;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+.panel {
+    background: #10213a;
+    border: 1px solid #263b58;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #e4c47d;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #aab6c8;
+    line-height: 1.6;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin: 16px 0 7px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    background: #081426;
+    border: 1px solid #40516b;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+button {
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    background: #d4ad60;
+    color: #101827;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: #263b58;
+    color: white;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.notice {
+    padding: 13px;
+    border-radius: 8px;
+    background: #192e49;
+    color: #c7d2e2;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+#message {
+    margin-top: 15px;
+    color: #ffb7a9;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.exam-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.exam-type {
+    color: #e4c47d;
+    font-weight: bold;
+}
+
+.timer {
+    background: #263b58;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.progress {
+    height: 6px;
+    background: #263b58;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #d4ad60;
+    transition: width .3s;
+}
+
+.question-number {
+    color: #d4ad60;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.question {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.option {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: #0b192d;
+    border: 1px solid #31445f;
+    padding: 14px;
+    border-radius: 9px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.option.selected {
+    border-color: #d4ad60;
+    background: #24344a;
+}
+
+.option input {
+    width: auto;
+    margin-top: 3px;
+    accent-color: #d4ad60;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.nav-number {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    margin: 0;
+    background: #263b58;
+    color: white;
+}
+
+.nav-number.answered {
+    background: #b38d45;
+    color: #101827;
+}
+
+.nav-number.current {
+    outline: 2px solid white;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.result-row {
+    background: #0b192d;
+    border: 1px solid #31445f;
+    border-radius: 10px;
+    padding: 17px;
+    margin-top: 12px;
+}
+
+.result-score {
+    font-size: 32px;
+    color: #e4c47d;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    color: #8291a7;
+    font-size: 12px;
+    padding: 30px 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">PURNA PASKIBRAKA INDONESIA · KABUPATEN HSU</div>
+    <h1>PASKIBRAKA LEARNING SYSTEM</h1>
+    <p>Platform Pembelajaran dan Simulasi Seleksi Paskibraka</p>
+</header>
+
+<main class="container">
+
+    <section id="identity" class="panel">
+        <h2>Selamat Datang</h2>
+        <p class="description">
+            Silakan isi identitas dengan benar sebelum memulai simulasi ujian.
+        </p>
+
+        <div class="notice">
+            TWK: 30 soal · 30 menit<br>
+            TIU: 30 soal · 30 menit<br>
+            Ujian dikerjakan secara berurutan, dimulai dari TWK.
+        </div>
+
+        <label>Nama Lengkap</label>
+        <input id="nama" type="text" placeholder="Masukkan nama lengkap">
+
+        <label>Asal Sekolah</label>
+        <input id="sekolah" type="text" placeholder="Masukkan asal sekolah">
+
+        <label>Nomor Kartu Pelajar</label>
+        <input id="kartu" type="text" placeholder="Masukkan nomor kartu pelajar">
+
+        <button id="startButton" onclick="mulai()">MULAI SIMULASI</button>
+        <div id="message"></div>
+    </section>
+
+    <section id="exam" class="panel hidden">
+        <div class="exam-top">
+            <div>
+                <div class="exam-type" id="examType">UJIAN TWK</div>
+                <p id="participantName" class="description"></p>
+            </div>
+            <div class="timer" id="timer">30:00</div>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="questionArea"></div>
+
+        <div class="navigation" id="navigation"></div>
+
+        <div class="actions">
+            <button class="secondary" onclick="sebelumnya()">SEBELUMNYA</button>
+            <button class="secondary" onclick="berikutnya()">BERIKUTNYA</button>
+            <button id="submitButton" onclick="konfirmasiSelesai()">SELESAI UJIAN</button>
+        </div>
+    </section>
+
+    <section id="result" class="panel hidden">
+        <h2>Hasil Simulasi</h2>
+        <p class="description">
+            Simulasi telah selesai. Berikut hasil masing-masing bagian ujian.
+        </p>
+
+        <div id="resultContent"></div>
+    </section>
+
+</main>
+
+<footer>
+    PASKIBRAKA LEARNING SYSTEM<br>
+    PURNA PASKIBRAKA INDONESIA KABUPATEN HULU SUNGAI UTARA
+</footer>
+
+<script>
+/* GANTI DENGAN URL WEB APP APPS SCRIPT */
+const API_URL = "https://script.google.com/macros/s/AKfycbyKteiX25YckANNrFgOCoAom8lwgItts3tLzlBDd_P1jum5NEYCWLBTOzzSh2w42OzApQ/exec";
+
+let token = "";
+let jenis = "";
+let soal = [];
+let jawaban = {};
+let nomorAktif = 0;
+let waktuSisa = 1800;
+let timerInterval = null;
+let hasilTWK = null;
+let hasilTIU = null;
+let sedangMengirim = false;
+
+function requestAPI(params) {
+    return new Promise((resolve, reject) => {
+        const callback = "plsCallback_" + Date.now() + "_" +
+            Math.floor(Math.random() * 100000);
+
+        const script = document.createElement("script");
+        const query = new URLSearchParams({
+            ...params,
+            callback
+        });
+
+        const timeout = setTimeout(() => {
+            cleanup();
+            reject(new Error("Koneksi ke server gagal atau terlalu lama."));
+        }, 25000);
+
+        function cleanup() {
+            clearTimeout(timeout);
+            delete window[callback];
+            script.remove();
+        }
+
+        window[callback] = data => {
+            cleanup();
+            resolve(data);
+        };
+
+        script.onerror = () => {
+            cleanup();
+            reject(new Error("Tidak dapat menghubungi server."));
+        };
+
+        script.src = API_URL + "?" + query.toString();
+        document.body.appendChild(script);
+    });
+}
+
+async function mulai() {
+    const nama = document.getElementById("nama").value.trim();
+    const sekolah = document.getElementById("sekolah").value.trim();
+    const kartu = document.getElementById("kartu").value.trim();
+    const pesan = document.getElementById("message");
+    const tombol = document.getElementById("startButton");
+
+    pesan.textContent = "";
+
+    if (!nama || !sekolah || !kartu) {
+        pesan.textContent = "Semua identitas wajib diisi.";
+        return;
+    }
+
+    if (API_URL.includes("GANTI_DENGAN")) {
+        pesan.textContent = "URL server belum dipasang.";
+        return;
+    }
+
+    tombol.disabled = true;
+    tombol.textContent = "MENGHUBUNGKAN...";
+
+    try {
+        const data = await requestAPI({
+            action: "mulai",
+            nama,
+            sekolah,
+            kartu
+        });
+
+        if (!data.success) throw new Error(data.message);
+
+        token = data.token;
+        document.getElementById("participantName").textContent = nama;
+
+        tampilkanUjian("TWK", data.soal);
+    } catch (error) {
+        pesan.textContent = error.message;
+    } finally {
+        tombol.disabled = false;
+        tombol.textContent = "MULAI SIMULASI";
+    }
+}
+
+function tampilkanUjian(tahap, daftarSoal) {
+    jenis = tahap;
+    soal = daftarSoal;
+    jawaban = {};
+    nomorAktif = 0;
+    waktuSisa = 1800;
+
+    document.getElementById("identity").classList.add("hidden");
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("exam").classList.remove("hidden");
+
+    document.getElementById("examType").textContent =
+        tahap === "TWK" ? "UJIAN TWK" : "UJIAN TIU";
+
+    document.getElementById("submitButton").textContent =
+        tahap === "TWK" ? "SELESAI TWK" : "SELESAI TIU";
+
+    tampilkanSoal();
+    jalankanTimer();
+}
+
+function tampilkanSoal() {
+    if (!soal.length) return;
+
+    const item = soal[nomorAktif];
+    const huruf = ["A", "B", "C", "D", "E"];
+
+    document.getElementById("questionArea").innerHTML = `
+        <div class="question-number">
+            SOAL ${nomorAktif + 1} DARI ${soal.length}
+            · ${item.kategori || ""}
+        </div>
+        <div class="question">${escapeHTML(item.pertanyaan)}</div>
+        <div id="options"></div>
+    `;
+
+    const area = document.getElementById("options");
+
+    huruf.forEach(h => {
+        const label = document.createElement("label");
+        label.className = "option" +
+            (jawaban[item.id] === h ? " selected" : "");
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "pilihan";
+        radio.value = h;
+        radio.checked = jawaban[item.id] === h;
+
+        radio.addEventListener("change", () => {
+            jawaban[item.id] = h;
+            tampilkanSoal();
+        });
+
+        const text = document.createElement("span");
+        text.textContent = h + ". " + (item.pilihan[h] || "");
+
+        label.appendChild(radio);
+        label.appendChild(text);
+        area.appendChild(label);
+    });
+
+    document.getElementById("progressBar").style.width =
+        ((nomorAktif + 1) / soal.length * 100) + "%";
+
+    tampilkanNavigasi();
+}
+
+function tampilkanNavigasi() {
+    const nav = document.getElementById("navigation");
+    nav.innerHTML = "";
+
+    soal.forEach((item, index) => {
+        const button = document.createElement("button");
+        button.className = "nav-number";
+
+        if (jawaban[item.id]) button.classList.add("answered");
+        if (index === nomorAktif) button.classList.add("current");
+
+        button.textContent = index + 1;
+        button.onclick = () => {
+            nomorAktif = index;
+            tampilkanSoal();
+        };
+
+        nav.appendChild(button);
+    });
+}
+
+function sebelumnya() {
+    if (nomorAktif > 0) {
+        nomorAktif--;
+        tampilkanSoal();
+    }
+}
+
+function berikutnya() {
+    if (nomorAktif < soal.length - 1) {
+        nomorAktif++;
+        tampilkanSoal();
+    }
+}
+
+function jalankanTimer() {
+    clearInterval(timerInterval);
+    perbaruiTimer();
+
+    timerInterval = setInterval(() => {
+        waktuSisa--;
+        perbaruiTimer();
+
+        if (waktuSisa <= 0) {
+            clearInterval(timerInterval);
+            kirimJawaban();
+        }
+    }, 1000);
+}
+
+function perbaruiTimer() {
+    const menit = Math.floor(waktuSisa / 60);
+    const detik = waktuSisa % 60;
+
+    document.getElementById("timer").textContent =
+        String(menit).padStart(2, "0") + ":" +
+        String(detik).padStart(2, "0");
+}
+
+function konfirmasiSelesai() {
+    const belum = soal.filter(s => !jawaban[s.id]).length;
+
+    let pesan = "Apakah kamu yakin ingin menyelesaikan ujian?";
+
+    if (belum > 0) {
+        pesan += "\nMasih ada " + belum + " soal yang belum dijawab.";
+    }
+
+    if (confirm(pesan)) kirimJawaban();
+}
+
+async function kirimJawaban() {
+    if (sedangMengirim) return;
+
+    sedangMengirim = true;
+    clearInterval(timerInterval);
+
+    const tombol = document.getElementById("submitButton");
+    tombol.disabled = true;
+    tombol.textContent = "MENYIMPAN JAWABAN...";
+
+    try {
+        const data = await requestAPI({
+            action: "selesai",
+            token,
+            jenis,
+            jawaban: JSON.stringify(jawaban)
+        });
+
+        if (!data.success) throw new Error(data.message);
+
+        if (jenis === "TWK") {
+            hasilTWK = data.hasil;
+
+            alert("TWK selesai. Sekarang kamu akan melanjutkan ujian TIU.");
+
+            tampilkanUjian("TIU", data.soal);
+        } else {
+            hasilTIU = data.hasilTIU;
+            hasilTWK = data.hasilTWK;
+            tampilkanHasil();
+        }
+
+    } catch (error) {
+        alert(error.message);
+        tombol.disabled = false;
+        tombol.textContent = "COBA KIRIM LAGI";
+        sedangMengirim = false;
+        return;
+    }
+
+    sedangMengirim = false;
+}
+
+function tampilkanHasil() {
+    clearInterval(timerInterval);
+
+    document.getElementById("exam").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+
+    document.getElementById("resultContent").innerHTML =
+        buatKartuHasil("TWK", hasilTWK) +
+        buatKartuHasil("TIU", hasilTIU);
+}
+
+function buatKartuHasil(nama, hasil) {
+    return `
+        <div class="result-row">
+            <h3>${nama}</h3>
+            <div class="result-score">${hasil.nilai}</div>
+            <p>Nilai ${nama}</p>
+            <br>
+            <p>Jumlah soal: ${hasil.jumlah}</p>
+            <p>Benar: ${hasil.benar}</p>
+            <p>Salah: ${hasil.salah}</p>
+            <p>Tidak dijawab: ${hasil.kosong}</p>
+        </div>
+    `;
+}
+
+function escapeHTML(teks) {
+    return String(teks ?? "").replace(/[&<>"']/g, karakter => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[karakter]);
+}
+</script>
+
+</body>
+</html>
